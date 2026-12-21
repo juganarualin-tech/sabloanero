@@ -2062,6 +2062,71 @@
   :is(.pv-v0,.pv-v3) .pv-label-brand{font-size:1.32em}
   .pv-w0 .pv-burst{left:auto;right:4.5%}
 
+  /* ---- Contact + corecții mici (2026-12-21) ---- */
+  .hero-h1{font-size:clamp(1.9rem,4.6vw,3.1rem);line-height:1.12;letter-spacing:-.03em;font-weight:800;
+    margin:18px auto 0;max-width:900px;text-wrap:balance;color:var(--ink)}
+  .hero-h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .head-contact{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border-radius:999px;
+    background:var(--violet-soft);color:var(--violet-dark);font-weight:800;font-size:.92rem;text-decoration:none;white-space:nowrap}
+  .head-contact:hover{background:var(--violet);color:#fff}
+  .mobile-nav a.mobile-contact{display:flex;align-items:center;min-height:50px;padding:13px 4px;font-weight:800;
+    font-size:1rem;color:var(--violet);text-decoration:none;border-bottom:1px solid var(--line)}
+  @media (max-width:760px){.head-contact{display:none}}
+
+  .contact-sec{scroll-margin-top:84px;background:linear-gradient(180deg,#fff, var(--lav) 130%)}
+  .contact-card{max-width:920px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:26px;
+    box-shadow:var(--shadow-lg);padding:38px 40px 34px;position:relative;overflow:hidden}
+  .contact-card::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--grad)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+  .contact-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+  .contact-field.full{grid-column:1 / -1}
+  .contact-field label{font-weight:800;font-size:.94rem}
+  .contact-field label .req{color:var(--orange-dark)}
+  .contact-field input,.contact-field select,.contact-field textarea{width:100%;font:inherit;color:var(--ink);
+    background:#fbfaff;border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;min-height:50px}
+  .contact-field textarea{min-height:128px;resize:vertical;line-height:1.55}
+  .contact-field input:focus,.contact-field select:focus,.contact-field textarea:focus{outline:none;
+    border-color:var(--violet);box-shadow:0 0 0 4px var(--violet-soft);background:#fff}
+  .contact-field.invalid input,.contact-field.invalid textarea{border-color:#dc2626;box-shadow:0 0 0 4px #fee2e2}
+  .contact-err{display:none;color:#b91c1c;font-weight:700;font-size:.86rem}
+  .contact-field.invalid .contact-err{display:block}
+  .contact-honey{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .contact-submit{grid-column:1 / -1;justify-self:center;margin-top:6px;border:0;border-radius:999px;
+    background:var(--grad);color:#fff;font-weight:800;font-size:1.02rem;padding:15px 38px;min-height:54px;
+    box-shadow:0 12px 26px rgba(124,58,237,.32)}
+  .contact-submit:hover{filter:brightness(1.06)}
+  .contact-submit:disabled{opacity:.65;cursor:wait}
+  .contact-status{display:none;grid-column:1 / -1;border-radius:16px;padding:16px 18px;font-weight:700;line-height:1.55;text-align:center}
+  .contact-status.ok{display:block;background:#dcfce7;color:#166534;border:1px solid #86efac}
+  .contact-status.err{display:block;background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
+  .contact-note{grid-column:1 / -1;text-align:center;color:var(--muted);font-weight:600;font-size:.9rem;margin:0}
+  @media (max-width:640px){
+    .contact-card{padding:30px 20px 26px;border-radius:22px}
+    .contact-grid{grid-template-columns:1fr}
+    .contact-submit{width:100%}
+  }
+
+  /* Badge preț mai compact + previzualizare coborâtă, ca titlul interior să se vadă */
+  .card-media .pv{padding-top:42px}
+  .badge-price{top:10px;left:10px;padding:5px 11px;font-size:.84rem;line-height:1.25}
+  .badge-price small{display:inline;margin-left:5px;font-size:.64rem}
+  .heart{width:36px;height:36px;top:9px;right:9px}
+  @media (max-width:560px){
+    .card-media .pv{padding-top:34px}
+    .badge-price{top:8px;left:8px;font-size:.74rem;padding:4px 9px}
+    .heart{width:34px;height:34px;top:7px;right:7px}
+  }
+
+  /* Calendare: luna + anul pe un rând, fără rupere în mijlocul cuvântului */
+  .pv-cal-month{white-space:nowrap;overflow-wrap:normal;font-size:1.3em}
+  :is(.pv-dim-portret,.pv-dim-vertical) .pv-cal-month{font-size:1.6em}
+  .pv-v2 .pv-cal-month{font-size:1.02em}
+  /* Panou lateral (layout pe rând): luna se rupe curat între cuvinte, niciodată în cuvânt */
+  .pv-v2 .pv-cal-month,.pv-dim-lat .pv-cal-month{white-space:normal;overflow-wrap:normal;word-break:normal;
+    font-size:.98em;line-height:1.18}
+  .pv-cal-title{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+  .kind-calendar .badge-dim{left:auto;right:11px}
+
 </style>
 </head>
 <body>
@@ -2080,6 +2145,7 @@
       <nav class="cat-menu" id="mainNav" aria-label="Categorii de șabloane"></nav>
     </div>
     <div class="head-actions">
+      <a class="head-contact" href="#contact">Contact</a>
       <button class="icon-btn" id="headSearch" aria-label="Caută un șablon">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
       </button>
@@ -2092,14 +2158,14 @@
       </button>
     </div>
   </div>
-  <div class="mobile-nav" id="mobileNav"></div>
+  <div class="mobile-nav" id="mobileNav"><a class="mobile-contact" href="#contact">Contact — scrie-ne ce ai dori</a></div>
 </header>
 
 <section class="hero home-only">
   <div class="wrap hero-in">
     <div class="hero-top">
       <span class="hero-badge"><span class="spark" aria-hidden="true">✦</span> Șabloane profesionale pentru orice afacere</span>
-      <h1 class="sr-only">șabloane-ro — șabloane profesionale pentru afacerea ta</h1>
+      <h1 class="hero-h1">Șabloane profesionale pentru <span class="grad">afacerea ta</span></h1>
       <p class="hero-sub">După achitare, descarci imediat și îl personalizezi ușor în Canva cu cont gratuit, fără Pro, cu datele firmei tale — de la 9&nbsp;lei fără&nbsp;TVA.</p>
     </div>
 
@@ -2532,6 +2598,50 @@
   </div>
 </section>
 
+<section class="section contact-sec" id="contact" aria-label="Formular de contact">
+  <div class="wrap">
+    <h2>Spune-ne ce ai dori</h2>
+    <p class="lead">Nu găsești șablonul potrivit sau vrei unul personalizat pentru afacerea ta? Scrie-ne mai jos și îți răspundem pe e-mail în cel mai scurt timp.</p>
+    <div class="contact-card">
+      <form class="contact-grid" id="contactForm" novalidate>
+        <div class="contact-field">
+          <label for="cfNume">Nume <span class="req">*</span></label>
+          <input id="cfNume" name="Nume" type="text" autocomplete="name" placeholder="Numele tău">
+          <span class="contact-err">Te rugăm să îți scrii numele.</span>
+        </div>
+        <div class="contact-field">
+          <label for="cfEmail">E-mail <span class="req">*</span></label>
+          <input id="cfEmail" name="email" type="email" autocomplete="email" placeholder="nume@exemplu.ro">
+          <span class="contact-err">Scrie o adresă de e-mail validă, ca să îți putem răspunde.</span>
+        </div>
+        <div class="contact-field">
+          <label for="cfTelefon">Telefon (opțional)</label>
+          <input id="cfTelefon" name="Telefon" type="tel" autocomplete="tel" placeholder="07xx xxx xxx">
+          <span class="contact-err">Numărul de telefon pare incomplet.</span>
+        </div>
+        <div class="contact-field">
+          <label for="cfInteres">Ce te interesează?</label>
+          <select id="cfInteres" name="Interes">
+            <option>Șablon personalizat</option>
+            <option>Întrebare despre un șablon</option>
+            <option>Comandă și plată</option>
+            <option>Altceva</option>
+          </select>
+        </div>
+        <div class="contact-field full">
+          <label for="cfMesaj">Mesaj <span class="req">*</span></label>
+          <textarea id="cfMesaj" name="Mesaj" placeholder="Scrie ce șablon ai dori sau cu ce te putem ajuta..."></textarea>
+          <span class="contact-err">Scrie-ne câteva cuvinte despre ce ai dori.</span>
+        </div>
+        <input class="contact-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="contact-status" id="contactStatus" role="status" aria-live="polite"></div>
+        <button class="contact-submit" id="contactSubmit" type="submit">Trimite mesajul</button>
+        <p class="contact-note">Îți răspundem pe e-mail, de obicei în aceeași zi lucrătoare.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap foot-in">
     <div>
@@ -2551,6 +2661,7 @@
       <ul>
         <li><a href="#intrebari">Întrebări frecvente</a></li>
         <li><a href="#magazin">Toate șabloanele</a></li>
+        <li><a href="#contact">Formular de contact</a></li>
         <li><a href="mailto:juganaru.alin@gmail.com?subject=Ajutor%20-%20%C8%98abloaneRO">Scrie-ne un e-mail</a></li>
       </ul>
     </div>
@@ -3969,7 +4080,7 @@ var PV_THEMES = [
     ["Curățenie generală și de întreținere","Echipă verificată, produse incluse","După renovare, fără efort"], "Zone: tot orașul · 07xx 000 000"],
   ["avocat", ["avocat","juridic","notar"], "", "⚖",
     ["Drept civil și comercial","Evaluare clară a cazului","Confidențialitate garantată"], "Consultații cu programare"],
-  ["contabilitate", ["contabil","factura","proforma","deviz","financiar"], "img/6.jpg", "🧾",
+  ["contabilitate", ["contabil","factura","proforma","deviz","financiar"], "", "🧾",
     ["Pentru SRL și PFA","Raportare la timp, fără griji","Consultanță fiscală inclusă"], "Cere ofertă: 07xx 000 000"],
   ["medical", ["stomatolog","dentar","medical","clinica","farmaci","kinetoterapie","psiholog","veterinar","sanatate"], "", "✚",
     ["Consultație și plan personalizat","Echipamente moderne","Programare rapidă"], "Programări: 07xx 000 000"],
@@ -4447,7 +4558,7 @@ function cardHTML(p){
   var inCart = state.cart.indexOf(p.id) !== -1;
   var fav = !!state.favs[p.id];
   return '<article class="card">'
-    + '<div class="card-media-wrap">'
+    + '<div class="card-media-wrap kind-'+p.kind+'">'
     + '<button class="card-media" data-open="'+p.id+'" aria-label="Vezi detalii: '+esc(p.title)+'">'
     + previewHTML(p,false)
     + '</button>'
@@ -4502,10 +4613,9 @@ function renderGrid(){
   var filterNote = (state.dim ? " · dimensiune: " + DIM_LABEL[state.dim].toLowerCase() : "") +
     (state.domain ? " · domeniu: " + state.domain : "") +
     (state.price ? " · preț: " + priceSelect.options[priceSelect.selectedIndex].textContent.toLowerCase() : "");
+  resultInfo.style.display = grouped ? "none" : "";
   if(grouped){
-    resultInfo.textContent = "Pe pagina principală: " + HOME_LIMIT + " din 50 de modele din fiecare dintre cele " +
-      CATEGORIES.length + " categorii (" + shownCount + " din " + PRODUCTS.length + " modele) · " +
-      "apasă pe o categorie ca să vezi toate cele 50 de modele ale ei, pe pagina separată · prețuri între 9 și 39 lei, fără TVA";
+    resultInfo.textContent = "";
   } else if(onPage && !searching){
     resultInfo.textContent = "Afișate " + shown.length + " din " + catCount(state.page) + " modele de " +
       CHIP_LABELS[state.page].toLowerCase() + filterNote + " · prețuri între 9 și 39 lei, fără TVA";
@@ -5130,6 +5240,79 @@ document.getElementById("howBtn").addEventListener("click", function(e){
   e.preventDefault();
   document.getElementById("cum-functioneaza").scrollIntoView({behavior:"smooth", block:"start"});
 });
+
+
+/* ---------------- Formular de contact (FormSubmit -> e-mail) ---------------- */
+(function(){
+  var form = document.getElementById("contactForm");
+  if(!form) return;
+  var status = document.getElementById("contactStatus");
+  var submitBtn = document.getElementById("contactSubmit");
+  var fields = {
+    nume: document.getElementById("cfNume"),
+    email: document.getElementById("cfEmail"),
+    telefon: document.getElementById("cfTelefon"),
+    interes: document.getElementById("cfInteres"),
+    mesaj: document.getElementById("cfMesaj")
+  };
+  function mark(input, bad){
+    input.closest(".contact-field").classList.toggle("invalid", !!bad);
+    return !bad;
+  }
+  Object.keys(fields).forEach(function(k){
+    fields[k].addEventListener("input", function(){ mark(fields[k], false); });
+  });
+  var mobileLink = document.querySelector(".mobile-contact");
+  if(mobileLink) mobileLink.addEventListener("click", function(){
+    document.getElementById("mobileNav").classList.remove("open");
+    document.getElementById("burger").setAttribute("aria-expanded", "false");
+  });
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    status.className = "contact-status"; status.textContent = "";
+    var ok = true;
+    ok = mark(fields.nume, fields.nume.value.trim().length < 2) && ok;
+    ok = mark(fields.email, !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(fields.email.value.trim())) && ok;
+    var tel = fields.telefon.value.replace(/[^0-9+]/g, "");
+    ok = mark(fields.telefon, tel.length > 0 && tel.replace(/\+/g, "").length < 9) && ok;
+    ok = mark(fields.mesaj, fields.mesaj.value.trim().length < 5) && ok;
+    if(!ok){
+      var firstBad = form.querySelector(".contact-field.invalid input, .contact-field.invalid textarea");
+      if(firstBad) firstBad.focus();
+      return;
+    }
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Se trimite...";
+    fetch("https://formsubmit.co/ajax/juganaru.alin@gmail.com", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        Nume: fields.nume.value.trim(),
+        email: fields.email.value.trim(),
+        Telefon: fields.telefon.value.trim() || "-",
+        Interes: fields.interes.value,
+        Mesaj: fields.mesaj.value.trim(),
+        _subject: "Mesaj nou de pe ȘabloaneRO",
+        _template: "table",
+        _captcha: "false",
+        _honey: form.querySelector('[name="_honey"]').value
+      })
+    }).then(function(r){
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      return r.json().catch(function(){ return {}; });
+    }).then(function(){
+      status.className = "contact-status ok";
+      status.textContent = "Mulțumim! Mesajul a fost trimis. Îți răspundem pe e-mail în cel mai scurt timp.";
+      form.reset();
+    }).catch(function(){
+      status.className = "contact-status err";
+      status.innerHTML = 'Ne pare rău, mesajul nu a putut fi trimis acum. Te rugăm să încerci din nou sau să ne scrii direct la <a href="mailto:juganaru.alin@gmail.com">juganaru.alin@gmail.com</a>.';
+    }).finally(function(){
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Trimite mesajul";
+    });
+  });
+})();
 
 syncControls();
 renderGrid();
