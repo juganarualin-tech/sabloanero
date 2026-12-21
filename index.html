@@ -876,6 +876,40 @@
   .pv-v5 .pv-cal-photo{border-radius:0 0 5.5em 0}
   .pv-t1 .pv-cal-month{font-family:"Playfair Display",Georgia,serif;font-weight:700}
 
+  /* Dimensiuni diferite: forma previzualizării urmează formatul real al șablonului */
+  .pv-dim-portret .pv-sheet{width:63%;height:96%}
+  .pv-dim-vertical .pv-sheet{width:47%;height:98%}
+  .pv-dim-patrat .pv-sheet{width:76%;height:94%}
+  .pv-dim-peisaj .pv-sheet{width:92%;height:80%}
+  .pv-dim-lat .pv-sheet{width:94%;height:60%}
+  .card-media .pv-dim-portret{font-size:11.5px}
+  .card-media .pv-dim-vertical{font-size:10.5px}
+  .card-media .pv-dim-patrat{font-size:12px}
+  .card-media .pv-dim-lat{font-size:12px}
+  .modal-media .pv-dim-portret{font-size:14.5px}
+  .modal-media .pv-dim-vertical{font-size:13px}
+  .modal-media .pv-dim-patrat{font-size:15.5px}
+  .modal-media .pv-dim-lat{font-size:15px}
+  [class*="pv-dim-"] .pv-bizwrap .pv-sheet{width:100%;height:100%}
+  .pv-dim-portret .pv-bizwrap{width:50%;aspect-ratio:.68}
+  .pv-dim-vertical .pv-bizwrap{width:42%;aspect-ratio:.55}
+  .pv-dim-patrat .pv-bizwrap{width:70%;aspect-ratio:1}
+  .pv-dim-peisaj .pv-bizwrap{width:90%;aspect-ratio:1.9}
+  .pv-dim-lat .pv-bizwrap{width:94%;aspect-ratio:2.6}
+  .pv-dim-portret .pv-phone{width:11.8em;height:90%}
+  .pv-dim-patrat .pv-phone{width:13.5em;height:80%}
+  .pv-dim-peisaj .pv-phone{width:16em;height:66%}
+  .pv-dim-lat .pv-phone{width:18em;height:54%}
+  .pv-dim-patrat .pv-label{border-radius:50%;aspect-ratio:1;width:72%}
+  .pv-dim-portret .pv-label{border-radius:9em 9em 1.1em 1.1em;aspect-ratio:.8;width:62%}
+  .pv-dim-vertical .pv-label{border-radius:1em;aspect-ratio:.62;width:54%}
+  .pv-dim-peisaj .pv-label{border-radius:.8em;aspect-ratio:1.45;width:88%}
+  .pv-dim-lat .pv-label{border-radius:99px;aspect-ratio:2;width:90%}
+  .badge-dim{position:absolute;left:11px;bottom:11px;z-index:2;background:rgba(23,18,61,.84);color:#fff;
+    font-weight:800;font-size:.72rem;letter-spacing:.02em;padding:5px 11px;border-radius:999px;
+    box-shadow:0 6px 14px rgba(23,18,61,.35);backdrop-filter:blur(4px)}
+  @media (max-width:760px){.filter-selects label{flex:1 1 140px}.filter-selects select{width:100%}}
+
   /* Filtre domeniu + preț */
   .filter-selects{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}
   .filter-selects label{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--muted);font-size:.93rem}
@@ -1379,6 +1413,16 @@
   <div class="chips-row">
     <div class="chips" id="chips" role="group" aria-label="Filtrează după categorie"></div>
     <div class="filter-selects">
+      <label>Dimensiune:
+        <select id="dimSelect" aria-label="Filtrează după dimensiune">
+          <option value="">Toate dimensiunile</option>
+          <option value="portret">Portret</option>
+          <option value="peisaj">Peisaj</option>
+          <option value="patrat">Pătrat</option>
+          <option value="vertical">Vertical înalt / Story</option>
+          <option value="lat">Lat / Banner</option>
+        </select>
+      </label>
       <label>Domeniu:
         <select id="domainSelect" aria-label="Filtrează după domeniu">
           <option value="">Toate domeniile</option>
@@ -2532,6 +2576,94 @@ PRICE_GEN.forEach(function(m, i){
     INC_PRICE, 12, 18, i + 151);
 });
 
+/* ---------------- Dimensiuni diferite pentru TOATE șabloanele ----------------
+   Fiecare categorie are formate rotite: A6, A5, A4, A3, A2, DL vertical, pătrat,
+   portret, peisaj, story și banner lat — nu doar A4. Forma previzualizării
+   (clasa pv-dim-*) urmează formatul real, iar filtrul „Dimensiune” le separă. */
+var DIM_LABEL = {portret:"Portret", peisaj:"Peisaj", patrat:"Pătrat", vertical:"Vertical", lat:"Lat / Banner"};
+var DIM_SETS = {
+  "Meniuri": [["A4 portret · 2 pagini","portret"],["A4 peisaj · 2 pagini","peisaj"],["A5 portret · față-verso","portret"],
+    ["DL vertical · pliat în 3","vertical"],["A3 portret · o pagină","portret"],["Pătrat 21 × 21 cm","patrat"],
+    ["A5 peisaj · față-verso","peisaj"],["A4 portret · 4 pagini","portret"],["Lat 30 × 15 cm · de masă","lat"],
+    ["A6 portret · card de masă","portret"]],
+  "Flyere": [["A5 portret · față-verso","portret"],["A4 peisaj · o față","peisaj"],["DL vertical 99 × 210 mm","vertical"],
+    ["Pătrat 14,8 × 14,8 cm","patrat"],["A6 portret · față-verso","portret"],["A5 peisaj · față-verso","peisaj"],
+    ["A4 portret · o față","portret"],["Lat 21 × 10 cm · banner","lat"],["A6 peisaj · card poștal","peisaj"],
+    ["A3 peisaj · poster-flyer","peisaj"]],
+  "Facturi": [["A4 portret","portret"],["A4 peisaj","peisaj"],["A5 portret","portret"],["Letter portret","portret"],
+    ["A5 peisaj · chitanță","peisaj"],["A4 portret · 2 pagini","portret"],["DL vertical · bon","vertical"],
+    ["A4 peisaj · tabel lat","peisaj"]],
+  "Cărți de vizită": [["85 × 55 mm · peisaj","peisaj"],["55 × 85 mm · portret","portret"],["Pătrat 65 × 65 mm","patrat"],
+    ["90 × 50 mm · peisaj","peisaj"],["50 × 90 mm · portret","portret"],["Lat 100 × 45 mm","lat"],
+    ["85 × 55 mm · peisaj, colțuri rotunde","peisaj"],["Vertical 45 × 100 mm","vertical"]],
+  "Invitații": [["13 × 18 cm · portret","portret"],["A5 peisaj · față-verso","peisaj"],["Pătrat 14 × 14 cm","patrat"],
+    ["A6 portret · față-verso","portret"],["5 × 7 inch · portret","portret"],["DL vertical 99 × 210 mm","vertical"],
+    ["A5 portret · față-verso","portret"],["18 × 13 cm · peisaj","peisaj"],["Lat 21 × 10 cm · bilet","lat"]],
+  "CV-uri": [["A4 portret · o pagină","portret"],["A4 peisaj · o pagină","peisaj"],["Letter portret","portret"],
+    ["A4 portret · 2 pagini","portret"],["A4 portret · cu fotografie mare","portret"],["A3 portret · CV poster","portret"],
+    ["A4 peisaj · două coloane","peisaj"],["A5 portret · CV scurt","portret"]],
+  "Afișe": [["A3 portret","portret"],["A3 peisaj","peisaj"],["A2 portret","portret"],["50 × 70 cm · portret","portret"],
+    ["A4 portret","portret"],["Lat 70 × 30 cm · banner","lat"],["Pătrat 40 × 40 cm","patrat"],
+    ["A2 peisaj","peisaj"],["Vertical 30 × 70 cm","vertical"],["A4 peisaj","peisaj"]],
+  "Etichete și ambalaje": [["Rotundă Ø 5 cm","patrat"],["Arcadă 6 × 8 cm · portret","portret"],
+    ["Dreptunghiulară 8 × 5 cm · peisaj","peisaj"],["Rotundă Ø 7 cm","patrat"],["Ovală 9 × 6 cm · lată","lat"],
+    ["Verticală 5 × 9 cm","vertical"],["Pătrat 6 × 6 cm","patrat"],["Dreptunghiulară 10 × 7 cm · peisaj","peisaj"]],
+  "Prezentări": [["16:9 · peisaj","peisaj"],["4:3 · peisaj","peisaj"],["16:10 · peisaj","peisaj"],
+    ["Vertical 9:16 · story","vertical"],["Pătrat 1:1 · social media","patrat"],["Lat 21:9 · banner","lat"],
+    ["A4 peisaj · PDF","peisaj"],["Portret 3:4 · document","portret"]],
+  "Calendare": [["A3 portret · de perete","portret"],["A4 peisaj · de birou","peisaj"],["Pătrat 30 × 30 cm · de perete","patrat"],
+    ["A5 portret · de birou","portret"],["A4 portret · planificator","portret"],["Lat 42 × 15 cm · de birou","lat"],
+    ["A3 peisaj · de perete","peisaj"],["Vertical 15 × 42 cm · de perete","vertical"]],
+  "Liste de prețuri": [["A4 portret","portret"],["A3 peisaj · de afișat","peisaj"],["A5 portret · față-verso","portret"],
+    ["Pătrat 21 × 21 cm · social media","patrat"],["A3 portret · de afișat","portret"],["DL vertical · pliat în 3","vertical"],
+    ["A4 peisaj","peisaj"],["Lat 30 × 15 cm · de masă","lat"],["A6 portret · card","portret"]]
+};
+var DIM_SOCIAL_POST = [["Pătrat 1080 × 1080 px","patrat"],["Portret 1080 × 1350 px · 4:5","portret"],
+  ["Peisaj 1200 × 628 px","peisaj"],["Vertical 1000 × 1500 px · Pinterest","vertical"],
+  ["Lat 1920 × 1080 px · banner","lat"],["Portret 1080 × 1350 px · 4:5","portret"]];
+var DIM_SOCIAL_STORY = [["Story vertical 1080 × 1920 px","vertical"],["Portret 1080 × 1350 px · 4:5","portret"],
+  ["Story vertical 1080 × 1920 px","vertical"]];
+var DIM_OVERRIDE = {1:["A4 portret · 4 pagini","portret"],2:["A4 peisaj · 2 pagini","peisaj"],
+  3:["A5 portret · față-verso","portret"],4:["A4 peisaj · o față","peisaj"],5:["Pătrat 1080 × 1080 px","patrat"],
+  6:["Portret 1080 × 1350 px · 4:5","portret"],7:["Story vertical 1080 × 1920 px","vertical"],
+  8:["85 × 55 mm · peisaj","peisaj"],9:["55 × 85 mm · portret","portret"],10:["A4 portret","portret"],
+  11:["A3 portret · de afișat","portret"],12:["DL vertical · pliat în 3","vertical"],
+  13:["DL vertical 99 × 210 mm","vertical"],14:["Peisaj 1200 × 628 px","peisaj"],15:["A4 peisaj","peisaj"],
+  16:["Story vertical 1080 × 1920 px","vertical"],17:["Pătrat 14,8 × 14,8 cm","patrat"],
+  18:["Portret 1080 × 1350 px · 4:5","portret"]};
+(function assignDimensions(){
+  var counters = {};
+  PRODUCTS.forEach(function(p){
+    var idx = counters[p.cat] || 0; counters[p.cat] = idx + 1;
+    var pick;
+    if(DIM_OVERRIDE[p.id]) pick = DIM_OVERRIDE[p.id];
+    else if(p.kind === "story") pick = DIM_SOCIAL_STORY[idx % DIM_SOCIAL_STORY.length];
+    else if(p.kind === "post" && p.cat === "Postări Social Media") pick = DIM_SOCIAL_POST[idx % DIM_SOCIAL_POST.length];
+    else if(/A5/.test(p.title)) pick = idx % 2 ? ["A5 peisaj","peisaj"] : ["A5 portret","portret"];
+    else if(/de perete/i.test(p.title)) pick = idx % 2 ? ["Pătrat 30 × 30 cm · de perete","patrat"] : ["A3 portret · de perete","portret"];
+    else if(/de birou/i.test(p.title)) pick = idx % 2 ? ["Lat 42 × 15 cm · de birou","lat"] : ["A4 peisaj · de birou","peisaj"];
+    else {
+      var set = DIM_SETS[p.cat] || DIM_SETS["Flyere"];
+      pick = set[idx % set.length];
+    }
+    p.dim = pick[1];
+    p.size = pick[0] + (p.cat === "Prezentări" && p.art.slides ? " · " + p.art.slides + " slide-uri" : "");
+    /* Lista „Ce primești” nu mai contrazice dimensiunea aleasă */
+    var shortSize = pick[0].split(" · ")[0];
+    p.includes = p.includes.map(function(item){
+      return item
+        .replace(/Dimensiune standard 85 × 55 mm/g, "Dimensiune " + pick[0])
+        .replace(/Format pătrat 1080 × 1080 px/g, "Format " + pick[0])
+        .replace(/Format story 1080 × 1920 px/g, "Format " + pick[0])
+        .replace(/Format 1080 × 1080 px/g, "Format " + pick[0])
+        .replace(/format mare/g, "format " + shortSize)
+        .replace(/format A[0-9]/g, "format " + shortSize)
+        .replace(/print A[0-9]/g, "print " + shortSize)
+        .replace(/PDF A[0-9]/g, "PDF " + shortSize);
+    });
+  });
+})();
+
 /* ---------------- Previzualizări mini-design ---------------- */
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
 var PHOTO = {1:"img/1.jpg",2:"img/4.jpg",3:"img/2.jpg",4:"img/5.jpg",
@@ -2570,7 +2702,7 @@ var CAT_IDX = {};
 (function(){ var cc = {}; PRODUCTS.forEach(function(p){ cc[p.cat] = (cc[p.cat] || 0); CAT_IDX[p.id] = cc[p.cat]++; }); })();
 function previewHTML(p, large){
   var a = p.art, idx = CAT_IDX[p.id] || 0, v = idx % 6, t = Math.floor(idx / 6) % 5;
-  var cls = "pv pv-v" + v + " pv-t" + t + (large ? " pv-lg" : "") + (a.serious ? " pv-serious" : "");
+  var cls = "pv pv-v" + v + " pv-t" + t + " pv-dim-" + (p.dim || "peisaj") + (large ? " pv-lg" : "") + (a.serious ? " pv-serious" : "");
   var acc = a.accent || ACCENT[p.id] || "#7c3aed";
   var inner = "", extra = "";
   if(p.kind === "menu"){
@@ -2694,7 +2826,7 @@ var CHEV_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
    Homepage: câte 12 modele pe categorie (previzualizare).
    Pagină separată de categorie: toate cele 30 de modele. */
 var HOME_LIMIT = 12;
-var state = { cat:"Toate", page:null, query:"", sort:"popular", domain:"", price:"",
+var state = { cat:"Toate", page:null, query:"", sort:"popular", domain:"", price:"", dim:"",
   cart:[], favs:{}, pers:{}, checkout:false, limit:48 };
 var byId = {};
 PRODUCTS.forEach(function(p){ byId[p.id] = p; });
@@ -2709,6 +2841,7 @@ var searchInput = document.getElementById("searchInput");
 var searchCat = document.getElementById("searchCat");
 var domainSelect = document.getElementById("domainSelect");
 var priceSelect = document.getElementById("priceSelect");
+var dimSelect = document.getElementById("dimSelect");
 var backBtn = document.getElementById("backBtn");
 var catAllBtn = document.getElementById("catAllBtn");
 var catPages = document.getElementById("catPages");
@@ -2760,15 +2893,16 @@ function priceOk(p){
   var parts = state.price.split("-");
   return p.price >= parseInt(parts[0], 10) && p.price <= parseInt(parts[1], 10);
 }
-function filtersActive(){ return !!(state.query.trim() || state.domain || state.price); }
+function filtersActive(){ return !!(state.query.trim() || state.domain || state.price || state.dim); }
 
 function visibleProducts(){
   var q = normalize(state.query.trim());
   var list = PRODUCTS.filter(function(p){
     if(state.cat !== "Toate" && p.cat !== state.cat) return false;
     if(state.domain && productDomain(p) !== state.domain) return false;
+    if(state.dim && p.dim !== state.dim) return false;
     if(!priceOk(p)) return false;
-    if(q && normalize(p.title + " " + p.cat + " " + p.desc).indexOf(q) === -1) return false;
+    if(q && normalize(p.title + " " + p.cat + " " + p.desc + " " + p.format + " " + p.size + " " + (DIM_LABEL[p.dim] || "")).indexOf(q) === -1) return false;
     return true;
   });
   if(state.sort === "price-asc") list.sort(function(a,b){return a.price-b.price;});
@@ -2787,32 +2921,32 @@ function visibleProducts(){
 /* Texte SEO pentru paginile de categorie (căutări reale, fără afirmații false) */
 var CAT_SEO = {
   "Meniuri": ["Meniu restaurant — șablon editabil în română",
-    "Cauți un meniu restaurant șablon sau un model de meniu pentru cafenea, pizzerie ori bistro? Aici găsești 30 de modele de meniuri și liste de prețuri, moderne sau serioase, cu preparate și prețuri completate ca exemplu. Le editezi ușor în Canva gratuit, le descarci după plată și le printezi în format A4 sau A5. Prețuri între 9 și 39 de lei, fără TVA."],
+    "Cauți un meniu restaurant șablon sau un model de meniu pentru cafenea, pizzerie ori bistro? Aici găsești 30 de modele de meniuri și liste de prețuri, moderne sau serioase, cu preparate și prețuri completate ca exemplu. Le editezi ușor în Canva gratuit, le descarci după plată și le printezi în formate diferite: A4, A5, A3, DL pliat, pătrat, portret sau peisaj. Prețuri între 9 și 39 de lei, fără TVA."],
   "Flyere": ["Flyer — model editabil pentru promoții și servicii",
-    "Un flyer model bine făcut îți aduce clienți: aici ai 30 de șabloane de flyere pentru salon, restaurant, magazin, cabinet sau servicii, cu ofertă, program și date de contact gata așezate. Le personalizezi în Canva gratuit și le printezi în format A5, față-verso sau o față. Prețuri între 9 și 39 de lei, fără TVA."],
+    "Un flyer model bine făcut îți aduce clienți: aici ai 30 de șabloane de flyere pentru salon, restaurant, magazin, cabinet sau servicii, cu ofertă, program și date de contact gata așezate. Le personalizezi în Canva gratuit și le printezi în formate diferite: A6, A5, A4, DL vertical, pătrat, portret sau peisaj, față-verso sau o față. Prețuri între 9 și 39 de lei, fără TVA."],
   "Postări Social Media": ["Postări social media — șabloane pentru Facebook și Instagram",
-    "Șabloane de postări social media pentru afacerea ta: postări, story-uri și promoții în format 1080 × 1080 sau 1080 × 1920 px, gata de personalizat în Canva gratuit cu culorile și textele brandului tău. 30 de modele pentru restaurant, salon, magazin, cafenea și servicii. Prețuri între 9 și 39 de lei, fără TVA."],
+    "Șabloane de postări social media pentru afacerea ta: postări, story-uri și promoții în toate formatele: pătrat 1080 × 1080, portret 1080 × 1350, story vertical 1080 × 1920, peisaj 1200 × 628 sau banner lat 1920 × 1080 px, gata de personalizat în Canva gratuit cu culorile și textele brandului tău. 30 de modele pentru restaurant, salon, magazin, cafenea și servicii. Prețuri între 9 și 39 de lei, fără TVA."],
   "Facturi": ["Factură — model editabil pentru firmă și PFA",
-    "Model de factură, proformă, ofertă de preț sau deviz, în română, cu tabel de rânduri și total completate ca exemplu. Cele 30 de șabloane serioase și profesionale se editează în Word sau Canva și se trimit clienților ca PDF, în format A4. Prețuri între 9 și 39 de lei, fără TVA."],
+    "Model de factură, proformă, ofertă de preț sau deviz, în română, cu tabel de rânduri și total completate ca exemplu. Cele 30 de șabloane serioase și profesionale se editează în Word sau Canva și se trimit clienților ca PDF, în formate A4 portret sau peisaj, A5 ori Letter. Prețuri între 9 și 39 de lei, fără TVA."],
   "Cărți de vizită": ["Carte de vizită — model modern sau serios, față-verso",
-    "Cauți un model de carte de vizită pentru afacerea sau profesia ta? Ai 30 de modele moderne, elegante sau serioase, față-verso, în dimensiunea standard 85 × 55 mm, gata de trimis la tipografie. Editezi numele, funcția și datele de contact în Canva gratuit. Prețuri între 9 și 39 de lei, fără TVA."],
+    "Cauți un model de carte de vizită pentru afacerea sau profesia ta? Ai 30 de modele moderne, elegante sau serioase, față-verso, în dimensiuni diferite: 85 × 55 mm peisaj, 55 × 85 mm portret, pătrate 65 × 65 mm sau late 100 × 45 mm, gata de trimis la tipografie. Editezi numele, funcția și datele de contact în Canva gratuit. Prețuri între 9 și 39 de lei, fără TVA."],
   "Invitații": ["Invitație nuntă — model elegant, plus botez și aniversare",
-    "Invitație nuntă model, invitație botez, aniversare, majorat sau eveniment de firmă: 30 de modele elegante, rustice, moderne sau vesele, cu nume, dată și locație ușor de schimbat în Canva gratuit. Primești PDF gata de printat și variantă pentru trimis pe WhatsApp. Prețuri între 9 și 39 de lei, fără TVA."],
+    "Invitație nuntă model, invitație botez, aniversare, majorat sau eveniment de firmă: 30 de modele elegante, rustice, moderne sau vesele, cu nume, dată și locație ușor de schimbat în Canva gratuit, în formate diferite: 13 × 18 cm, A5, A6, pătrat, DL vertical, portret sau peisaj. Primești PDF gata de printat și variantă pentru trimis pe WhatsApp. Prețuri între 9 și 39 de lei, fără TVA."],
   "CV-uri": ["CV modern — model de CV pentru angajare, pe domenii",
-    "Model de CV modern pentru angajare, pe domenii: vânzări, IT, contabilitate, HoReCa, sănătate, servicii și altele. Cele 30 de CV-uri au experiența, abilitățile și datele de contact așezate clar, în format A4, gata de completat și trimis angajatorilor ca PDF. Prețuri între 9 și 39 de lei, fără TVA."],
+    "Model de CV modern pentru angajare, pe domenii: vânzări, IT, contabilitate, HoReCa, sănătate, servicii și altele. Cele 30 de CV-uri au experiența, abilitățile și datele de contact așezate clar, în format A4 portret sau peisaj, Letter ori pe 2 pagini, gata de completat și trimis angajatorilor ca PDF. Prețuri între 9 și 39 de lei, fără TVA."],
   "Afișe": ["Afiș eveniment — model mare, vizibil de departe",
-    "Model de afiș pentru concert, festival, târg, spectacol, promoție sau anunț: 30 de șabloane cu titlu mare, dată și locație vizibile de departe, în format A3, A2 sau 50 × 70 cm, gata de printat. Le editezi în Canva gratuit și primești și variantă pentru social media. Prețuri între 9 și 39 de lei, fără TVA."],
+    "Model de afiș pentru concert, festival, târg, spectacol, promoție sau anunț: 30 de șabloane cu titlu mare, dată și locație vizibile de departe, în formate diferite: A4, A3, A2, 50 × 70 cm, pătrat sau banner lat, portret ori peisaj, gata de printat. Le editezi în Canva gratuit și primești și variantă pentru social media. Prețuri între 9 și 39 de lei, fără TVA."],
   "Etichete și ambalaje": ["Etichete produse — model pentru miere, cosmetice și handmade",
-    "Etichete pentru miere, dulceață, cosmetice handmade, lumânări, cafea sau cadouri: 30 de modele rotunde, arcadă sau dreptunghiulare, cu numele brandului, produsul și gramajul așezate clar. Primești PDF cu mai multe etichete pe pagină, gata de printat și tăiat. Prețuri între 9 și 39 de lei, fără TVA."],
+    "Etichete pentru miere, dulceață, cosmetice handmade, lumânări, cafea sau cadouri: 30 de modele rotunde, arcadă, ovale, dreptunghiulare, verticale sau late, cu numele brandului, produsul și gramajul așezate clar. Primești PDF cu mai multe etichete pe pagină, gata de printat și tăiat. Prețuri între 9 și 39 de lei, fără TVA."],
   "Prezentări": ["Prezentare PowerPoint — model cu slide-uri gata structurate",
-    "Model de prezentare pentru plan de afaceri, pitch de startup, ofertă de servicii, raport de vânzări sau proiect școlar: 30 de șabloane în format 16:9, cu slide-uri, grafice și tabele gata făcute. Le editezi în Canva gratuit și primești și fișier PPTX editabil. Prețuri între 9 și 39 de lei, fără TVA."],
+    "Model de prezentare pentru plan de afaceri, pitch de startup, ofertă de servicii, raport de vânzări sau proiect școlar: 30 de șabloane în formate 16:9, 4:3, 16:10, 21:9 lat, pătrat 1:1 sau vertical 9:16 pentru story, cu slide-uri, grafice și tabele gata făcute. Le editezi în Canva gratuit și primești și fișier PPTX editabil. Prețuri între 9 și 39 de lei, fără TVA."],
   "Calendare": ["Calendar 2027 — model de perete, de birou și planificator",
-    "Calendar 2027 de perete sau de birou, planificator săptămânal ori lunar, calendar de familie, de sarcină sau primul an al bebelușului: 30 de modele cu toate cele 12 luni și sărbătorile legale din România marcate, gata de printat în format A3 sau A4. Prețuri între 9 și 39 de lei, fără TVA."],
+    "Calendar 2027 de perete sau de birou, planificator săptămânal ori lunar, calendar de familie, de sarcină sau primul an al bebelușului: 30 de modele cu toate cele 12 luni și sărbătorile legale din România marcate, gata de printat în formate A3 de perete, A4 sau A5 de birou, pătrat sau lat, portret ori peisaj. Prețuri între 9 și 39 de lei, fără TVA."],
   "Liste de prețuri": ["Listă de prețuri — model pentru salon, service și servicii",
-    "Model de listă de prețuri pentru salon, barbershop, service auto, curățenie, stomatologie, tatuaje și alte servicii: 30 de șabloane cu servicii și prețuri completate ca exemplu, gata de afișat în locație sau de postat online. Le editezi în Canva gratuit, în format A4 sau A5. Prețuri între 9 și 39 de lei, fără TVA."]
+    "Model de listă de prețuri pentru salon, barbershop, service auto, curățenie, stomatologie, tatuaje și alte servicii: 30 de șabloane cu servicii și prețuri completate ca exemplu, gata de afișat în locație sau de postat online. Le editezi în Canva gratuit, în formate A3, A4, A5, DL, pătrat, portret sau peisaj. Prețuri între 9 și 39 de lei, fără TVA."]
 };
 var HOME_SEO = ["Șabloane profesionale în română, gata de editat în Canva",
-  "La ȘabloaneRO găsești 360 de șabloane în 12 categorii, câte 30 de modele în fiecare: meniu restaurant șablon, flyere, postări social media, facturi, carte de vizită model, invitație nuntă și botez, CV modern, afișe, etichete pentru produse, prezentări, calendare 2027 și liste de prețuri. Pe pagina principală vezi câte 12 modele din fiecare categorie; apasă pe o categorie ca să le vezi pe toate cele 30. După plată descarci șablonul și îl editezi ușor în Canva gratuit, fără cont Pro. Prețuri între 9 și 39 de lei, fără TVA."];
+  "La ȘabloaneRO găsești 360 de șabloane în 12 categorii, câte 30 de modele în fiecare: meniu restaurant șablon, flyere, postări social media, facturi, carte de vizită model, invitație nuntă și botez, CV modern, afișe, etichete pentru produse, prezentări, calendare 2027 și liste de prețuri. Pe pagina principală vezi câte 12 modele din fiecare categorie; apasă pe o categorie ca să le vezi pe toate cele 30. Toate categoriile au dimensiuni diferite — portret, peisaj, pătrat, vertical și lat, nu doar A4. După plată descarci șablonul și îl editezi ușor în Canva gratuit, fără cont Pro. Prețuri între 9 și 39 de lei, fără TVA."];
 
 function renderSeo(){
   var data = state.page ? CAT_SEO[state.page] : HOME_SEO;
@@ -2832,6 +2966,7 @@ function cardHTML(p){
     + previewHTML(p,false)
     + '</button>'
     + '<span class="badge-price">'+p.price+' lei<small>fără TVA</small></span>'
+    + '<span class="badge-dim">'+esc(DIM_LABEL[p.dim] || "")+'</span>'
     + '<button class="heart'+(fav?" fav":"")+'" data-fav="'+p.id+'" aria-label="'+(fav?"Elimină de la favorite: ":"Adaugă la favorite: ")+esc(p.title)+'" aria-pressed="'+fav+'">'+HEART_SVG+'</button>'
     + '</div>'
     + '<div class="card-body">'
@@ -2847,7 +2982,7 @@ function renderGrid(){
   var list = visibleProducts();
   var onPage = !!state.page;
   var searching = !!state.query.trim();
-  var filtering = !!(state.domain || state.price);
+  var filtering = !!(state.domain || state.price || state.dim);
   /* Homepage: secțiuni pe categorii, câte 12 modele din fiecare categorie */
   var grouped = !onPage && !searching && !filtering && state.cat === "Toate";
   document.body.classList.toggle("cat-page", onPage);
@@ -2881,7 +3016,8 @@ function renderGrid(){
   var shown = grouped ? [] : list.slice(0, limit);
   var shownCount = grouped ? CATEGORIES.length * HOME_LIMIT : shown.length;
 
-  var filterNote = (state.domain ? " · domeniu: " + state.domain : "") +
+  var filterNote = (state.dim ? " · dimensiune: " + DIM_LABEL[state.dim].toLowerCase() : "") +
+    (state.domain ? " · domeniu: " + state.domain : "") +
     (state.price ? " · preț: " + priceSelect.options[priceSelect.selectedIndex].textContent.toLowerCase() : "");
   if(grouped){
     resultInfo.textContent = "Pe pagina principală: câte " + HOME_LIMIT + " modele din fiecare dintre cele " +
@@ -2941,6 +3077,7 @@ function syncControls(){
   searchCat.value = state.cat;
   domainSelect.value = state.domain;
   priceSelect.value = state.price;
+  dimSelect.value = state.dim;
   if(state.page){
     document.title = CAT_SEO[state.page][0] + " — ȘabloaneRO";
     if(metaDesc) metaDesc.setAttribute("content", CAT_SEO[state.page][1]);
@@ -2980,7 +3117,7 @@ function goHome(scrollTop){
   state.page = null;
   state.cat = "Toate";
   state.query = ""; searchInput.value = "";
-  state.domain = ""; state.price = "";
+  state.domain = ""; state.price = ""; state.dim = "";
   state.limit = 48;
   if(location.hash.indexOf("#categorie/") === 0){
     history.pushState(null, "", location.pathname + location.search);
@@ -3127,6 +3264,11 @@ priceSelect.addEventListener("change", function(){
   state.limit = 48;
   renderGrid();
 });
+dimSelect.addEventListener("change", function(){
+  state.dim = dimSelect.value;
+  state.limit = 48;
+  renderGrid();
+});
 searchCat.addEventListener("change", function(){
   if(searchCat.value === "Toate") previewCategory("Toate", false);
   else previewCategory(searchCat.value, false);
@@ -3154,7 +3296,7 @@ document.querySelectorAll(".popular button").forEach(function(b){
     searchInput.value = state.query;
     state.page = null;
     state.cat = "Toate";
-    state.domain = ""; state.price = "";
+    state.domain = ""; state.price = ""; state.dim = "";
     state.limit = 48;
     syncControls();
     renderGrid();
