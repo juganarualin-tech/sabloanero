@@ -78,8 +78,8 @@
   .hero-badge .spark{color:var(--violet)}
   h1{font-size:clamp(1.95rem,3.55vw,3rem);line-height:1.08;letter-spacing:-.03em;margin:18px 0 12px;font-weight:800;text-wrap:balance}
   h1 .u{position:relative;white-space:nowrap}
-  h1 .u::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.16em;border-radius:99px;
-    background:linear-gradient(90deg,var(--orange),#fb923c);transform:rotate(-1.2deg)}
+  h1 .u::after{content:"";position:absolute;left:.02em;right:.02em;bottom:.01em;height:.13em;border-radius:999px;
+    background:var(--orange)}
   .hero-sub{font-size:1.08rem;line-height:1.55;color:var(--muted);margin:0;font-weight:500;text-wrap:balance}
   @media (min-width:900px){
     h1{white-space:nowrap;font-size:min(3rem,3.85vw)}
@@ -726,7 +726,7 @@
   .pv-v5 .pv-check{right:auto;left:4%}
 
 
-  /* ---------- Pagini de categorie (homepage: 15/categorie) ---------- */
+  /* ---------- Pagini de categorie (homepage: 12/categorie) ---------- */
   body.cat-page .home-only{display:none}
   .back-btn{display:none;align-items:center;gap:8px;background:var(--lav);color:var(--violet-dark);border:1.5px solid var(--line);
     border-radius:999px;padding:10px 18px;min-height:46px;font-weight:800;font-size:.95rem;margin-bottom:18px}
@@ -745,7 +745,7 @@
     padding:10px 16px;min-height:46px;font-weight:700;font-size:.94rem;color:var(--ink)}
   .cat-page-pill:hover{border-color:var(--violet);color:var(--violet)}
   .cat-page-pill .nav-n{margin:0}
-  /* Homepage: secțiuni pe categorii, câte 15 modele din fiecare */
+  /* Homepage: secțiuni pe categorii, câte 12 modele din fiecare */
   #grid.grouped{display:block}
   .cat-block{margin-top:44px}
   .cat-block:first-child{margin-top:6px}
@@ -1260,8 +1260,8 @@
   <div class="wrap hero-in">
     <div class="hero-top">
       <span class="hero-badge"><span class="spark" aria-hidden="true">✦</span> Șabloane profesionale pentru orice afacere</span>
-      <h1>Șabloane <span class="u">profesionale</span> pentru afacerea&nbsp;ta</h1>
-      <p class="hero-sub">Plătești, descarci imediat și îl personalizezi ușor în Canva cu cont gratuit, fără Pro, cu datele firmei tale — de la 9&nbsp;lei fără&nbsp;TVA.</p>
+      <h1>sabloane-<span class="u">ro</span></h1>
+      <p class="hero-sub">După achitare, descarci imediat și îl personalizezi ușor în Canva cu cont gratuit, fără Pro, cu datele firmei tale — de la 9&nbsp;lei fără&nbsp;TVA.</p>
     </div>
 
     <div class="stage" aria-label="Exemple de șabloane: meniu de restaurant, flyer salon beauty, postare colecție nouă pentru magazin de haine și story Instagram pentru cafenea">
@@ -1391,7 +1391,7 @@
           <svg class="how-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15"/><path d="m6 13 6 6 6-6"/></svg>
         </a>
       </div>
-      <p id="shopSub">360 de șabloane în 12 categorii — câte 30 de modele în fiecare, moderne sau serioase. Pe pagina principală vezi câte 15 din fiecare categorie; apasă pe o categorie ca să le vezi pe toate cele 30, pe pagina ei. Prețuri fără TVA.</p>
+      <p id="shopSub">360 de șabloane în 12 categorii — câte 30 de modele în fiecare, moderne sau serioase. Pe pagina principală vezi câte 12 din fiecare categorie; apasă pe o categorie ca să le vezi pe toate cele 30, pe pagina ei. Prețuri fără TVA.</p>
     </div>
     <button class="see-all" id="seeAll">Vezi toate șabloanele
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg>
@@ -1501,7 +1501,7 @@
 <section class="section home-only" id="categorii">
   <div class="wrap">
     <h2>Categorii de șabloane</h2>
-    <p class="lead">360 de modele în total — 12 categorii cu câte 30 de modele, moderne și atractive sau serioase și profesionale. Pe pagina principală vezi câte 15 din fiecare categorie; apasă pe o categorie ca să le vezi pe toate cele 30, pe pagina ei separată.</p>
+    <p class="lead">360 de modele în total — 12 categorii cu câte 30 de modele, moderne și atractive sau serioase și profesionale. Pe pagina principală vezi câte 12 din fiecare categorie; apasă pe o categorie ca să le vezi pe toate cele 30, pe pagina ei separată.</p>
     <div class="cat-grid">
       <button class="cat-card" data-cat-card="Meniuri">
         <span class="cat-ico" style="background:linear-gradient(145deg,#fb923c,#ea580c)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M7 3v7M4.5 3v4a2.5 2.5 0 0 0 5 0V3M7 12.5V21M17 3c-1.8 0-3 2.2-3 5 0 2.3 1.2 4 3 4v9M17 3v18"/></svg></span>
@@ -2757,9 +2757,9 @@ var CART_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 var CHEV_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
 
 /* ---------------- Stare ----------------
-   Homepage: câte 15 modele pe categorie (previzualizare).
+   Homepage: câte 12 modele pe categorie (previzualizare).
    Pagină separată de categorie: toate cele 30 de modele. */
-var HOME_LIMIT = 15;
+var HOME_LIMIT = 12;
 var state = { cat:"Toate", page:null, query:"", sort:"popular", domain:"", price:"",
   cart:[], favs:{}, pers:{}, checkout:false, limit:48 };
 var byId = {};
@@ -2878,7 +2878,7 @@ var CAT_SEO = {
     "Model de listă de prețuri pentru salon, barbershop, service auto, curățenie, stomatologie, tatuaje și alte servicii: 30 de șabloane cu servicii și prețuri completate ca exemplu, gata de afișat în locație sau de postat online. Le editezi în Canva gratuit, în format A4 sau A5. Prețuri între 9 și 39 de lei, fără TVA."]
 };
 var HOME_SEO = ["Șabloane profesionale în română, gata de editat în Canva",
-  "La ȘabloaneRO găsești 360 de șabloane în 12 categorii, câte 30 de modele în fiecare: meniu restaurant șablon, flyere, postări social media, facturi, carte de vizită model, invitație nuntă și botez, CV modern, afișe, etichete pentru produse, prezentări, calendare 2027 și liste de prețuri. Pe pagina principală vezi câte 15 modele din fiecare categorie; apasă pe o categorie ca să le vezi pe toate cele 30. După plată descarci șablonul și îl editezi ușor în Canva gratuit, fără cont Pro. Prețuri între 9 și 39 de lei, fără TVA."];
+  "La ȘabloaneRO găsești 360 de șabloane în 12 categorii, câte 30 de modele în fiecare: meniu restaurant șablon, flyere, postări social media, facturi, carte de vizită model, invitație nuntă și botez, CV modern, afișe, etichete pentru produse, prezentări, calendare 2027 și liste de prețuri. Pe pagina principală vezi câte 12 modele din fiecare categorie; apasă pe o categorie ca să le vezi pe toate cele 30. După plată descarci șablonul și îl editezi ușor în Canva gratuit, fără cont Pro. Prețuri între 9 și 39 de lei, fără TVA."];
 
 function renderSeo(){
   var data = state.page ? CAT_SEO[state.page] : HOME_SEO;
@@ -2914,14 +2914,14 @@ function renderGrid(){
   var onPage = !!state.page;
   var searching = !!state.query.trim();
   var filtering = !!(state.domain || state.price);
-  /* Homepage: secțiuni pe categorii, câte 15 modele din fiecare categorie */
+  /* Homepage: secțiuni pe categorii, câte 12 modele din fiecare categorie */
   var grouped = !onPage && !searching && !filtering && state.cat === "Toate";
   document.body.classList.toggle("cat-page", onPage);
 
   if(searching){
     shopTitle.innerHTML = '<span class="u">Rezultate</span> pentru „' + esc(state.query.trim()) + '”';
     shopSub.textContent = (onPage ? "Cauți în categoria " + state.page + ". " : "Cauți în toate cele 12 categorii. ") +
-      "Șterge căutarea ca să vezi din nou " + (onPage ? "toate cele 30 de modele ale categoriei." : "câte 15 modele din fiecare categorie, pe pagina principală.");
+      "Șterge căutarea ca să vezi din nou " + (onPage ? "toate cele 30 de modele ale categoriei." : "câte 12 modele din fiecare categorie, pe pagina principală.");
   } else if(onPage){
     shopTitle.innerHTML = '<span class="u">' + esc(state.page) + '</span>';
     shopSub.textContent = "Toate cele " + catCount(state.page) + " de modele de " + CHIP_LABELS[state.page].toLowerCase() +
@@ -3018,7 +3018,7 @@ function syncControls(){
 function scrollToShop(){
   document.getElementById("magazin").scrollIntoView({behavior:"smooth", block:"start"});
 }
-/* Pagina principală: previzualizare cu câte 15 modele pe categorie */
+/* Pagina principală: previzualizare cu câte 12 modele pe categorie */
 function previewCategory(cat, scroll){
   state.page = null;
   state.cat = cat;
