@@ -868,6 +868,12 @@
   .pv-cal-note{margin-top:.7em;font-size:.76em;font-weight:700;color:var(--acc);text-align:center}
   .pv-v1 .pv-cal-photo{background:linear-gradient(140deg,var(--acc),#f97316 145%)}
   .pv-v1 .pv-cal-photo img{display:none}
+  .pv-cal-month{left:.85em;right:.85em;bottom:.65em;font-size:1.45em;line-height:1.12;
+    white-space:normal;overflow-wrap:break-word}
+  .pv-cal-month small{letter-spacing:.1em}
+  .pv-v2 .pv-cal-month{font-size:1.15em;left:.6em;right:.6em}
+  .pv-v3 .pv-cal-in::before{content:none}
+  .pv-cal-photo{min-height:5.2em}
   .pv-v2 .pv-cal{flex-direction:row}
   .pv-v2 .pv-cal-photo{flex:.85;height:auto}
   .pv-v3 .pv-cal-photo{display:none}
@@ -1598,6 +1604,464 @@
     .pv-float{animation:none}
     .card:hover{transform:none}
   }
+
+  /* ============================================================
+     REDESIGN PREVIZUALIZĂRI (2026-12-21): drepte, pline, logice,
+     mai atractive. Șabloanele nu mai sunt înclinate nicăieri,
+     spațiile goale sunt umplute cu conținut tematic, meniurile au
+     secțiuni logice și prețuri aliniate, pozele sunt pe temă sau
+     înlocuite cu compoziție grafică.
+     ============================================================ */
+
+  /* ---- 1. NIMIC ÎNCLINAT: toate șabloanele drepte ---- */
+  /* Headerul (hero) rămâne înclinat ca înainte, la cererea lui Alin */
+  .pv-sheet,.pv-phone,.pv-doc,.pv-biz-back,.pv-burst,
+  .pv-label-mini,.pv-ring,.pv-w5 .pv-kicker,.pv-story-extra{
+    transform:none!important}
+  .card:hover .pv-sheet,.hero-card:hover .pv-sheet,
+  .card:hover .pv-phone{transform:translateY(-.32em)!important}
+  .pv{perspective:none}
+  .pv-ring{border-width:.7em;opacity:.55}
+  .pv-biz-back{transform:translate(.55em,.5em)!important}
+  .pv-v1 .pv-biz-back,.pv-v3 .pv-biz-back{transform:translate(-.55em,.5em)!important}
+  .pv-v2 .pv-biz-back{transform:translate(.4em,-.45em)!important}
+  .pv-v5 .pv-biz-back{transform:translate(.65em,.6em)!important}
+  .card-media .pv{height:276px}
+  @media (max-width:560px){.card-media .pv{height:228px}}
+
+  /* ---- Decor discret pe foi: puncte + strălucire, fără goluri plate ---- */
+  .pv-sheet{box-shadow:0 1.1em 2.2em rgba(76,29,149,.30),0 .35em .9em rgba(76,29,149,.18),
+    inset 0 0 0 1px rgba(255,255,255,.55)}
+  .pv-sheet::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background-image:radial-gradient(rgba(124,58,237,.10) .14em,transparent .17em);
+    background-size:1.7em 1.7em;background-position:.4em .4em}
+  .pv-main,.pv-invite-in,.pv-cv-main,.pv-cv-side,.pv-slide-main,.pv-cal-in,
+  .pv-biz-main,.pv-label,.pv-doc-head,.pv-table,.pv-total{position:relative;z-index:1}
+  .pv-serious .pv-sheet::before{background-image:radial-gradient(rgba(30,41,59,.07) .14em,transparent .17em)}
+
+  /* ---- 2. Compoziție grafică în locul pozei nepotrivite ---- */
+  .pv-graphic{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:.5em;text-align:center;padding:1em;
+    color:#fff;background:
+      radial-gradient(70% 55% at 85% 8%,rgba(255,255,255,.35),transparent 60%),
+      radial-gradient(rgba(255,255,255,.22) .16em,transparent .19em),
+      linear-gradient(150deg,var(--acc),#f97316 160%);
+    background-size:cover,1.9em 1.9em,cover}
+  .pv-photo .pv-graphic{position:absolute}
+  .pv-g-ring{position:absolute;border:.55em solid rgba(255,255,255,.28);border-radius:50%}
+  .pv-g-ring.r1{width:9em;height:9em;right:-3.4em;top:-3.4em}
+  .pv-g-ring.r2{width:6em;height:6em;left:-2.4em;bottom:-2.4em;border-color:rgba(255,255,255,.20)}
+  .pv-g-icon{position:relative;font-size:3.4em;line-height:1;
+    filter:drop-shadow(0 .18em .35em rgba(20,8,55,.45))}
+  .pv-g-label{position:relative;font-size:.72em;font-weight:800;letter-spacing:.16em;
+    text-transform:uppercase;background:rgba(20,8,55,.34);padding:.5em 1.1em;border-radius:99px;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);max-width:92%}
+  .pv-post>.pv-graphic,.pv-phone-in>.pv-graphic,.pv-invite-photo .pv-graphic,
+  .pv-cal-photo .pv-graphic,.pv-slide-side .pv-graphic{position:absolute;inset:0}
+  .pv-post>.pv-graphic .pv-g-icon,.pv-phone-in>.pv-graphic .pv-g-icon{font-size:5.2em;margin-bottom:1.6em}
+  .pv-post>.pv-graphic .pv-g-label,.pv-phone-in>.pv-graphic .pv-g-label{display:none}
+  .pv-v3 .pv-post>.pv-graphic,.pv-v4 .pv-post>.pv-graphic{height:54%}
+  .pv-v4 .pv-post>.pv-graphic{left:1em;top:1em;right:1em;width:auto;height:56%;border-radius:.5em}
+  .pv-v4 .pv-post>.pv-graphic .pv-g-icon,.pv-v3 .pv-post>.pv-graphic .pv-g-icon{font-size:3.6em;margin-bottom:0}
+  .pv-invite-photo .pv-graphic .pv-g-icon{font-size:2.6em}
+  .pv-cal-photo .pv-graphic .pv-g-label{display:none}
+  .pv-slide-side .pv-graphic .pv-g-icon{font-size:3em;margin-bottom:1.2em}
+  .pv-slide-side .pv-graphic .pv-g-label{display:none}
+  .pv-bizcard .pv-photo .pv-graphic .pv-g-icon{font-size:2.2em}
+  .pv-bizcard .pv-photo .pv-graphic .pv-g-label{display:none}
+  .pv-v2 .pv-flyer .pv-photo .pv-graphic .pv-g-label,
+  .pv-v10 .pv-flyer .pv-photo .pv-graphic .pv-g-label,
+  .pv-v9 .pv-flyer .pv-photo .pv-graphic .pv-g-label,
+  .pv-v5 .pv-menu .pv-photo .pv-graphic .pv-g-label{display:none}
+  .pv-v2 .pv-flyer .pv-photo .pv-graphic .pv-g-icon,
+  .pv-v10 .pv-flyer .pv-photo .pv-graphic .pv-g-icon{font-size:2.4em}
+
+  /* ---- 3. Blocuri suplimentare: vizibile în zoom, compacte în card ---- */
+  .pv-extra{display:block}
+  .pv:not(.pv-lg) .pv-info,.pv:not(.pv-lg) .pv-desc,.pv:not(.pv-lg) .pv-menu-foot,
+  .pv:not(.pv-lg) .pv-flyer-foot,.pv:not(.pv-lg) .pv-post-info,
+  .pv:not(.pv-lg) .pv-story-info,.pv:not(.pv-lg) .pv-doc-pay,
+  .pv:not(.pv-lg) .pv-cv-stats,.pv:not(.pv-lg) .pv-label-info,
+  .pv:not(.pv-lg) .pv-label-contact,.pv:not(.pv-lg) .pv-slide-kpi,
+  .pv:not(.pv-lg) .pv-cal-legend,.pv:not(.pv-lg) .pv-biz-serv{display:none}
+  .pv-dim-lat .pv-info,.pv-dim-lat .pv-desc,.pv-dim-lat .pv-menu-foot,
+  .pv-dim-lat .pv-flyer-foot{display:none!important}
+  .pv-info{display:flex;flex-direction:column;gap:.34em;margin-top:.7em;
+    font-size:.74em;font-weight:700;line-height:1.35;opacity:.96}
+  .pv-info span{display:flex;align-items:center;gap:.45em}
+  .pv-v3 .pv-info,.pv-v9 .pv-info,.pv-v11 .pv-info{color:#4c4368}
+  .pv-flyer .pv-main{justify-content:flex-start;gap:.15em}
+  .pv-flyer .pv-cta{margin-top:auto}
+  .pv-v5 .pv-flyer .pv-points{display:flex}
+  .pv-v5 .pv-flyer .pv-info{display:none}
+  .pv-v5 .pv-flyer .pv-main{flex:1}
+  .pv-v5 .pv-flyer .pv-photo{flex:.9}
+  .pv-v1 .pv-flyer .pv-info,.pv-v8 .pv-flyer .pv-info{color:#fff}
+  .pv-v6 .pv-flyer .pv-photo{height:30%}
+  .pv-v2 .pv-flyer .pv-main{justify-content:flex-start}
+  .pv-v2 .pv-flyer .pv-info{align-items:center;text-align:center}
+  .pv-v2 .pv-flyer .pv-info span{justify-content:center}
+  .pv-v10 .pv-flyer .pv-main{max-width:72%}
+  .pv-points li{line-height:1.32}
+
+  /* ---- 4. Meniuri și liste de prețuri: secțiuni logice, prețuri aliniate ---- */
+  .pv-divider{display:flex;align-items:center;gap:.6em;margin:.55em 0 .2em;
+    color:var(--acc);font-size:.72em}
+  .pv-divider::before,.pv-divider::after{content:"";flex:1;border-top:2px solid currentColor;opacity:.4}
+  .pv-v2 .pv-divider{color:#fcd34d;width:100%}
+  .pv-menu .pv-rows{flex:1;display:flex;flex-direction:column;justify-content:flex-start;
+    gap:.12em;margin-top:.3em;width:100%}
+  .pv-sec{display:flex;align-items:center;gap:.55em;margin:.52em 0 .18em;
+    font-size:.66em;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:var(--acc)}
+  .pv-sec::after{content:"";flex:1;border-top:1.5px solid currentColor;opacity:.35}
+  .pv-sec:first-child{margin-top:.1em}
+  .pv-v2 .pv-sec{color:#fcd34d;text-align:left}
+  .pv-menu .pv-row{display:flex;align-items:baseline;gap:.45em;border-top:none;
+    padding:.21em 0;font-size:.76em;line-height:1.28}
+  .pv-row .nm{flex:1;min-width:0;font-weight:700}
+  .pv-desc{display:block;font-size:.82em;font-weight:500;opacity:.58;line-height:1.3}
+  .pv-row .dots{flex:0 1 2.2em;min-width:.8em}
+  .pv-row .pr{margin-left:auto;font-weight:800;white-space:nowrap;color:var(--acc);
+    background:color-mix(in srgb,var(--acc) 12%,transparent);
+    padding:.16em .62em;border-radius:99px}
+  .pv-v2 .pv-row .pr{color:#1c1533;background:#fcd34d}
+  .pv-v4 .pv-row .pr{background:color-mix(in srgb,var(--acc) 14%,#fff)}
+  .pv-menu .pv-photo{flex:.58}
+  .pv-v3 .pv-menu .pv-main{text-align:left;align-items:stretch}
+  .pv-v3 .pv-menu .pv-kicker{align-self:flex-start}
+  .pv-v1 .pv-menu .pv-photo{height:24%}
+  .pv-v1 .pv-menu .pv-rows{display:grid;grid-template-columns:1fr 1fr;gap:.05em 1.15em}
+  .pv-v1 .pv-sec{grid-column:1/-1}
+  .pv-v1 .pv-menu .pv-row{font-size:.72em}
+  .pv-v1 .pv-row .dots{display:none}
+  .pv-v1 .pv-desc{display:none!important}
+  .pv-v5 .pv-menu .pv-main{background:linear-gradient(180deg,var(--acc) 0 34%,#fff 34%)}
+  .pv-v5 .pv-menu .pv-rows{margin-top:1.55em;padding-right:0}
+  .pv-v5 .pv-menu .pv-photo{width:5.4em;height:5.4em;top:1.5em}
+  .pv-menu-foot{display:block;margin-top:auto;padding-top:.6em}
+  .pv-dim-lat .pv-menu .pv-row:nth-child(n+7){display:none}
+  .pv-dim-lat .pv-sec:nth-of-type(n+3){display:none}
+
+  /* ---- 5. Postări și story: info + chips tematice ---- */
+  .pv-post-extra{display:flex}
+  .pv-post-info{font-size:.76em;font-weight:800;margin-bottom:.8em;
+    background:rgba(20,8,55,.42);padding:.45em .95em;border-radius:99px;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+  .pv-v3 .pv-post-txt,.pv-v4 .pv-post-txt{justify-content:center;gap:.1em}
+  .pv-story-extra{display:inline-block}
+  .pv-story-info{display:flex;flex-direction:column;gap:.4em;margin:.55em 0 .8em;
+    font-size:.76em;font-weight:800}
+  .pv-story-info span{background:rgba(20,8,55,.45);padding:.42em .9em;border-radius:99px;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);width:fit-content}
+  .pv-v5 .pv-story-info span{background:#f4f0ff;color:#4c1d95;box-shadow:none}
+  .pv-phone-txt{gap:.1em}
+
+  /* ---- 6. Cărți de vizită ---- */
+  .pv-biz-serv{margin-top:.7em;font-size:.72em;font-weight:800;color:var(--acc);
+    background:color-mix(in srgb,var(--acc) 12%,transparent);
+    padding:.45em .9em;border-radius:99px;width:fit-content}
+  .pv-v2 .pv-biz-serv{color:#fff;background:rgba(255,255,255,.18)}
+  .pv-biz-qr{margin-top:.8em}
+  :is(.pv-dim-portret,.pv-dim-vertical) .pv-biz-qr{display:block}
+  .pv:not(.pv-lg) .pv-biz-qr{display:none}
+  .pv-lg .pv-biz-qr{display:block;width:3.6em;height:3.6em}
+  .pv-dim-peisaj .pv-biz-qr,.pv-dim-lat .pv-biz-qr{display:none!important}
+
+  /* ---- 7. Facturi/documente ---- */
+  .pv-doc-logo{flex:none;width:2.5em;height:2.5em;border-radius:.85em;color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95em;
+    box-shadow:0 .7em 1.3em rgba(20,8,55,.3)}
+  .pv-doc-extra{display:flex}
+  .pv-doc-pay{display:flex;justify-content:space-between;gap:1em;flex-wrap:wrap;
+    margin-top:.65em;font-size:.7em;font-weight:700;opacity:.8;
+    border-top:1px dashed rgba(30,20,60,.3);padding-top:.55em}
+  .pv-doc .pv-total{margin-top:auto}
+  .pv-v3 .pv-doc-extra,.pv-v3 .pv-doc-pay{position:relative;z-index:1}
+
+  /* ---- 8. Invitații: detalii + RSVP clar sub buton ---- */
+  .pv-invite-photo{display:block;height:23%}
+  .pv-v3 .pv-invite-photo{height:30%}
+  .pv-invite-in{justify-content:flex-start;gap:.12em;padding:1em 1.15em 1.1em}
+  .pv-inv-name{font-size:2.15em}
+  .pv-inv-rows{display:flex;flex-direction:column;gap:.42em;width:100%;margin:.35em 0 .2em}
+  .pv-inv-row{display:flex;align-items:center;justify-content:center;gap:.55em;
+    font-size:.8em;font-weight:700;line-height:1.35;text-align:center;
+    background:color-mix(in srgb,var(--acc) 9%,transparent);
+    padding:.48em .9em;border-radius:.8em}
+  .pv-inv-row span{color:var(--acc);font-weight:800}
+  .pv-v1 .pv-inv-row{background:rgba(255,255,255,.20);color:#fff}
+  .pv-v1 .pv-inv-row span{color:#fff}
+  .pv-v4 .pv-inv-row{justify-content:flex-start;text-align:left}
+  .pv-inv-cta{margin-top:auto}
+  .pv-inv-rsvp{margin-top:.65em;font-size:.82em;font-weight:700;opacity:.85;text-align:center}
+  .pv-inv-rsvp b{color:var(--acc);white-space:nowrap}
+  .pv-v1 .pv-inv-rsvp b{color:#fff;text-decoration:underline}
+  .pv-dim-lat .pv-invite-photo{display:none}
+  .pv-dim-lat .pv-inv-rows{display:none}
+
+  /* ---- 9. CV-uri: avatar cu inițiale + statistici ---- */
+  .pv-cv-avatar{width:4.4em;height:4.4em;border-radius:50%;flex:none;
+    display:flex;align-items:center;justify-content:center;color:#fff;
+    font-size:1.25em;font-weight:800;letter-spacing:.04em;
+    background:radial-gradient(circle at 32% 27%,rgba(255,255,255,.85),transparent 42%),
+      linear-gradient(150deg,#f97316,var(--acc));
+    border:.28em solid rgba(255,255,255,.85);box-shadow:0 .8em 1.5em rgba(20,8,55,.4)}
+  .pv-v2 .pv-cv-avatar{width:3.2em;height:3.2em;font-size:1em}
+  .pv-v4 .pv-cv-avatar{display:flex}
+  .pv-cv-side{justify-content:space-between}
+  .pv-cv-stats{display:flex;gap:.55em;margin-top:.8em}
+  .pv-cv-stats span{flex:1;text-align:center;font-size:.68em;font-weight:700;
+    background:color-mix(in srgb,var(--acc) 10%,transparent);
+    border-radius:.8em;padding:.55em .3em;line-height:1.3}
+  .pv-cv-stats b{display:block;font-size:1.35em;color:var(--acc)}
+
+  /* ---- 10. Etichete ---- */
+  .pv-labelsheet{background-image:radial-gradient(rgba(255,255,255,.35) .32em,transparent .36em),
+    linear-gradient(150deg,var(--acc),#f97316 150%);background-size:2.6em 2.6em,cover}
+  .pv-label{gap:.12em}
+  .pv-label-line{color:var(--acc);font-size:.8em;letter-spacing:.5em;margin:.3em 0}
+  .pv-label-info{font-size:.72em;font-weight:600;opacity:.66;line-height:1.5}
+  .pv-label-contact{font-size:.66em;font-weight:700;opacity:.55;margin-top:.55em}
+  .pv-label-mini{display:flex;left:6%;top:6.5%;right:auto;bottom:auto}
+  .pv-v5 .pv-label-mini{left:auto;top:auto;right:6%;bottom:7%}
+
+  /* ---- 11. Prezentări ---- */
+  .pv-slide-extra{display:flex}
+  .pv-slide-kpi{display:flex;gap:.55em;margin-top:.8em}
+  .pv-slide-kpi span{flex:1;text-align:center;font-size:.68em;font-weight:700;
+    background:color-mix(in srgb,var(--acc) 10%,transparent);
+    border-radius:.8em;padding:.55em .3em;line-height:1.3}
+  .pv-slide-kpi b{display:block;font-size:1.4em;color:var(--acc)}
+  .pv-v2 .pv-slide-kpi span{background:rgba(255,255,255,.16)}
+  .pv-v2 .pv-slide-kpi b{color:#fff}
+  .pv-v5 .pv-slide-kpi span{background:rgba(255,255,255,.20);color:#fff}
+  .pv-v5 .pv-slide-kpi b{color:#fff}
+  .pv-slide-main{justify-content:flex-start}
+  .pv-slide-dots{margin-top:auto}
+
+  /* ---- 12. Calendare ---- */
+  .pv-cal-legend{display:flex;flex-wrap:wrap;gap:.5em 1em;justify-content:center;
+    margin-top:.65em;font-size:.72em;font-weight:700;opacity:.9}
+  .pv-cal-legend span{display:inline-flex;align-items:center;gap:.4em}
+  .pv-cal-legend i{width:.95em;height:.95em;border-radius:50%;display:inline-block}
+  .pv-cal-legend i.on{background:var(--acc)}
+  .pv-cal-legend i.off{background:color-mix(in srgb,var(--acc) 25%,#fff);
+    box-shadow:inset 0 0 0 1.5px var(--acc)}
+  .pv-cal-extra{display:block;margin-top:.55em}
+  .pv-v3 .pv-cal-photo{display:block;height:26%}
+  .pv-v1 .pv-cal-photo img{display:none}
+  .pv-cal-month{left:.85em;right:.85em;bottom:.65em;font-size:1.45em;line-height:1.12;
+    white-space:normal;overflow-wrap:break-word}
+  .pv-cal-month small{letter-spacing:.1em}
+  .pv-v2 .pv-cal-month{font-size:1.15em;left:.6em;right:.6em}
+  .pv-v3 .pv-cal-in::before{content:none}
+  .pv-cal-photo{min-height:5.2em}
+
+
+  /* ---- Corecții după prima foaie de contact ---- */
+  .pv-v2 .pv-menu .pv-row .pr{color:#1c1533;background:#fcd34d}
+  .pv-kicker{white-space:normal;line-height:1.3;text-align:center;max-width:100%}
+  .pv-row .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pv-desc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* Descrieri doar unde e loc: variante fără poză laterală / formate late */
+  .pv-desc{display:none}
+  .pv-lg.pv-v2 .pv-desc,.pv-lg.pv-v4 .pv-desc,
+  .pv-lg.pv-dim-peisaj .pv-desc,.pv-lg.pv-dim-patrat.pv-v2 .pv-desc,
+  .pv-lg.pv-dim-patrat.pv-v4 .pv-desc{display:block}
+  .pv-menu .pv-photo{flex:.45}
+  .pv-menu .pv-main{padding:.8em .9em}
+  .pv-v5 .pv-menu .pv-rows{margin-top:1.15em}
+  .pv-v5 .pv-menu .pv-main{background:linear-gradient(180deg,var(--acc) 0 30%,#fff 30%)}
+  .pv-flyer-foot{display:none!important}
+  .pv-v6 .pv-flyer .pv-info{display:none}
+  .pv-flyer .pv-points{font-size:.76em;gap:.4em}
+  :is(.pv-dim-portret,.pv-dim-vertical) .pv-flyer h4{font-size:1.42em}
+  .pv-dim-vertical .pv-flyer .pv-points li:nth-child(3){display:none}
+  .pv-dim-vertical .pv-info{font-size:.68em}
+  .pv-v10 .pv-flyer .pv-points{font-size:.72em}
+  .pv-v7 .pv-flyer .pv-graphic .pv-g-label,.pv-v11 .pv-flyer .pv-graphic .pv-g-label,
+  .pv-v1 .pv-flyer .pv-graphic .pv-g-label,.pv-v8 .pv-flyer .pv-graphic .pv-g-label{display:none}
+  .pv-v1 .pv-flyer .pv-graphic .pv-g-icon,.pv-v8 .pv-flyer .pv-graphic .pv-g-icon{
+    opacity:.30;font-size:5.5em;margin-bottom:2.4em}
+  .pv-g-label{white-space:normal;line-height:1.35}
+  .pv-post>.pv-graphic .pv-g-icon,.pv-phone-in>.pv-graphic .pv-g-icon{
+    position:absolute;right:.3em;top:.25em;font-size:3.1em;opacity:.55;margin:0}
+  .pv-v3 .pv-post>.pv-graphic .pv-g-icon,.pv-v4 .pv-post>.pv-graphic .pv-g-icon{
+    position:relative;right:auto;top:auto;opacity:1;font-size:3.4em}
+  .pv-phone-txt h4{font-size:1.32em;overflow-wrap:break-word;max-width:100%}
+  .pv-story-info span{max-width:100%}
+  .pv-v3 .pv-doc-head .t{font-size:1.12em;white-space:normal}
+  .pv-doc-head .t{white-space:normal}
+
+
+  /* ---- Corecții 2: foi mai late, meniuri/flyere fără tăieri ---- */
+  .pv-dim-portret .pv-sheet{width:74%}
+  .pv-dim-vertical .pv-sheet{width:60%}
+  .pv-dim-patrat .pv-sheet{width:82%}
+  .pv-dim-portret .pv-bizwrap{width:62%}
+  .pv-dim-vertical .pv-bizwrap{width:54%}
+  .pv-menu .pv-photo{flex:.38}
+  .pv-menu .pv-row{font-size:.73em;padding:.18em 0}
+  .pv-row .pr{padding:.12em .5em}
+  .pv-dim-portret .pv-row .dots,.pv-dim-vertical .pv-row .dots{display:none}
+  .pv-menu .pv-rows{justify-content:space-between}
+  .pv-sec{margin:0}
+  .pv-v1 .pv-menu .pv-rows{align-content:space-between;gap:.05em .8em}
+  .pv-v1 .pv-menu .pv-row{font-size:.68em;min-width:0}
+  .pv-desc{display:none!important}
+  .pv-lg.pv-dim-peisaj.pv-v2 .pv-desc,.pv-lg.pv-dim-peisaj.pv-v4 .pv-desc,
+  .pv-lg.pv-dim-patrat.pv-v2 .pv-desc,.pv-lg.pv-dim-patrat.pv-v4 .pv-desc{display:block!important}
+  .pv-v5 .pv-menu .pv-title,.pv-v5 .pv-menu .pv-sub{max-width:70%}
+  .pv-v5 .pv-menu .pv-title{font-size:1.28em}
+  .pv-menu .pv-photo .pv-graphic .pv-g-label{display:none}
+  .pv-menu .pv-photo .pv-graphic .pv-g-icon{font-size:2.3em}
+  :is(.pv-dim-portret,.pv-dim-vertical) .pv-title{font-size:1.42em}
+  .pv-flyer .pv-main{padding:.9em .95em}
+  .pv-dim-vertical .pv-flyer h4{font-size:1.22em;overflow-wrap:normal}
+  .pv-dim-vertical .pv-flyer p{font-size:.84em}
+  .pv-dim-vertical .pv-flyer .pv-photo{flex:.55}
+  .pv-v5 .pv-flyer .pv-points{flex-direction:row;flex-wrap:wrap;gap:.4em}
+  .pv-v5 .pv-flyer .pv-points li{background:rgba(255,255,255,.22);padding:.36em .75em;border-radius:99px}
+  .pv-v5 .pv-flyer .pv-points li::before{display:none}
+  .pv-v5 .pv-flyer .pv-points li:nth-child(3){display:none}
+  .pv-dim-lat .pv-points{display:none!important}
+  .pv-dim-lat .pv-v4 .pv-points,.pv-dim-lat .pv-v8 .pv-points{display:flex!important}
+  .pv-v6 .pv-flyer .pv-photo{height:24%}
+  .pv-v10 .pv-flyer .pv-info span:first-child,.pv-v0 .pv-flyer .pv-info span:first-child{display:none}
+  .pv-v2 .pv-flyer .pv-photo{width:6em;height:6em;margin:.55em auto .7em}
+  .pv-v3 .pv-burst{top:5%;bottom:auto}
+  .pv-info{font-size:.72em}
+
+
+  /* ---- Corecții 3 ---- */
+  .pv-g-label{display:none!important}
+  .pv-menu .pv-main{padding:.72em .85em}
+  .pv-menu .pv-title{margin:.25em 0 .1em}
+  .pv-menu .pv-sub{font-size:.76em}
+  .pv-divider{margin:.4em 0 .15em}
+  .pv-sec{font-size:.62em}
+  .pv-dim-vertical .pv-menu .pv-photo{flex:.3}
+  .pv-dim-vertical .pv-menu .pv-row{font-size:.68em}
+  .pv-v3 .pv-menu .pv-photo{flex:.3}
+  :is(.pv-dim-portret,.pv-dim-vertical) .pv-v1 .pv-menu .pv-rows{display:flex;flex-direction:column}
+  .pv-v1 .pv-menu .pv-row{font-size:.66em}
+  .pv-v5 .pv-menu .pv-photo{width:4.6em;height:4.6em;top:1.2em;right:.8em}
+  .pv-v5 .pv-menu .pv-title{font-size:1.12em;max-width:64%}
+  .pv-v5 .pv-menu .pv-sub{max-width:64%}
+  .pv-dim-lat .pv-menu .pv-row:nth-child(5),.pv-dim-lat .pv-menu .pv-row:nth-child(6){display:flex}
+  .pv-dim-peisaj .pv-menu .pv-row{padding:.14em 0}
+  .pv-w0.pv-v10 .pv-burst{left:auto;right:4.5%}
+  .pv-v5 .pv-flyer .pv-cta{position:static;margin-top:.65em;align-self:flex-start}
+  .pv-v2 .pv-flyer .pv-photo{width:5.4em;height:5.4em}
+  .pv-v2 .pv-flyer .pv-points{gap:.32em}
+
+
+  /* ---- Corecții 4 ---- */
+  .pv-phone-txt{left:0;right:0}
+  .pv-phone-txt h4{font-size:1.22em;letter-spacing:0}
+  .pv-t2 .pv-phone-txt h4,.pv-t2 .pv-post-txt h4{font-size:1.08em;letter-spacing:.01em}
+  .pv-w1 .pv-phone-txt{align-items:flex-end}
+  .pv-w1 .pv-phone-txt h4,.pv-w1 .pv-phone-txt p{text-align:right}
+  .pv-story-info{flex-direction:column;align-items:flex-start}
+  .pv-w1 .pv-story-info{align-items:flex-end}
+  .pv-story-info span:last-child{display:none}
+  .pv-post-extra span{background:rgba(20,8,55,.52)}
+  :is(.pv-dim-lat,.pv-dim-peisaj) .pv-post-info,.pv-v3 .pv-post-info,.pv-v4 .pv-post-info{display:none}
+  .pv-dim-vertical .pv-post-txt h4{font-size:1.45em}
+  .pv-biz-main{justify-content:flex-start;gap:.28em;padding:.85em 1.05em}
+  .pv-biz-serv{display:none}
+  :is(.pv-dim-portret,.pv-dim-vertical,.pv-dim-patrat) .pv-biz-serv{display:inline-block}
+  .pv-v5 .pv-biz-serv{display:none}
+  .pv-biz-qr{display:none!important}
+  .pv-lg :is(.pv-dim-portret,.pv-dim-vertical) .pv-v1 .pv-biz-qr{display:grid!important}
+  .pv-biz-side b{font-size:1.55em}
+  .pv-biz-side span{font-size:.58em}
+  .pv-v5 .pv-biz-main{padding:.7em 1em}
+  .pv-v5 .pv-biz-name{font-size:1.08em}
+  .pv-doc table td{padding:.3em .55em}
+  .pv-doc-pay span{display:block}
+  .pv-doc-pay{font-size:.68em}
+  .pv-v4 .pv-doc-total{width:5.8em;height:5.8em}
+  .pv-v3 .pv-doc{padding-left:24%}
+  .pv-v3 .pv-doc-logo{display:none}
+  .pv-invite-photo{height:16%!important}
+  .pv-v3 .pv-invite-photo{height:20%!important}
+  .pv-inv-name{font-size:1.82em;margin:.12em 0}
+  .pv-inv-orn{font-size:1.05em}
+  .pv-inv-row{padding:.36em .7em;font-size:.74em}
+  .pv-inv-rows{gap:.32em;margin:.5em 0 .2em}
+  .pv-inv-cta{margin-top:.55em;padding:.55em 1.5em}
+  .pv-cv-main{padding:.85em .95em}
+  .pv-cv-name{font-size:1.28em}
+  .pv-cv-main p{font-size:.72em;margin:.45em 0}
+  .pv-cv-sec{margin:.5em 0 .3em}
+  .pv-cv-job{font-size:.72em;padding:.28em 0}
+  .pv-cv-stats,.pv-cv .pv-extra{display:none}
+  :is(.pv-dim-peisaj,.pv-dim-patrat) .pv-cv-stats{display:flex}
+  .pv-cv-avatar{width:3.9em;height:3.9em}
+  .pv-cv-contact{font-size:.64em}
+  .pv-cv-skill{margin:.32em 0}
+  .pv-label-in{padding:1em 1.45em}
+  .pv-label-brand{font-size:1.5em}
+  .pv-label-mini{top:.75em;left:.75em}
+  .pv-v2 .pv-label-mini{top:auto;left:auto;bottom:.75em;right:.75em}
+  .pv-w1 .pv-label-mini{left:auto;right:.75em}
+  .pv-slide-kpi{flex-wrap:nowrap}
+  .pv-slide-kpi div{flex:1;padding:.35em .2em}
+  .pv-slide-kpi b{font-size:.92em}
+  .pv-dim-lat .pv-slide-kpi{display:none}
+  .pv-dim-lat .pv-slide-txt li:nth-child(3){display:none}
+  .pv-v5 .pv-slide-txt{padding:1.1em 1.3em}
+  .pv-v5 .pv-slide-txt h4{font-size:1.45em}
+  .pv-cal-head{height:23%}
+  .pv-cal-grid span{padding:.3em 0}
+  .pv-cal-legend{font-size:.66em}
+  .pv-cal-months{font-size:.58em;letter-spacing:.06em}
+  :is(.pv-v1,.pv-v2) .pv-cal-head .pv-cal-title{font-size:.92em;word-break:normal;overflow-wrap:normal}
+  .pv-v5 .pv-cal-head{padding-right:1.4em}
+  .pv-v5 .pv-cal-title{font-size:1.45em}
+
+
+  /* ---- Corecții 5 ---- */
+  .pv-dim-portret.pv-v1 .pv-menu .pv-rows,.pv-dim-vertical.pv-v1 .pv-menu .pv-rows{display:flex;flex-direction:column}
+  .pv-v5 .pv-menu .pv-main{padding-right:1em}
+  .pv-v5 .pv-menu .pv-kicker,.pv-v5 .pv-menu .pv-title,.pv-v5 .pv-menu .pv-sub{max-width:62%}
+  .pv-menu .pv-row{padding:.13em 0}
+  .pv-sec{margin:.42em 0 .18em}
+  .pv-flyer-txt h4{white-space:normal}
+  .pv-dim-vertical .pv-v0 .pv-flyer-photo .pv-g-icon{font-size:1.9em}
+  .pv-invite-in{padding:.65em 1em .8em;gap:.04em}
+  .pv-inv-name{font-size:1.58em}
+  .pv-dim-vertical .pv-inv-name{font-size:1.42em}
+  .pv-inv-orn{font-size:.9em;line-height:1}
+  .pv-inv-row{padding:.3em .6em;font-size:.7em}
+  .pv-inv-cta{margin-top:.42em}
+  .pv-inv-rsvp{margin-top:.38em;font-size:.76em}
+  :is(.pv-v1,.pv-v2) .pv-cal-head .pv-cal-title{font-size:.8em;letter-spacing:0}
+  :is(.pv-dim-portret,.pv-dim-vertical) .pv-cal-months{display:none}
+  .pv-dim-vertical .pv-cal-in{padding:.75em .7em}
+  .pv-dim-vertical .pv-cal-grid{font-size:.74em}
+
+
+  /* ---- Corecții 6 ---- */
+  .pv-invite-photo{height:12%!important}
+  .pv-v3 .pv-invite-photo{height:15%!important}
+  .pv-inv-name{font-size:1.45em}
+  :is(.pv-dim-portret,.pv-dim-vertical) .pv-inv-orn{display:none}
+  .pv-inv-rows{gap:.25em}
+  .pv-cv-job{display:flex;justify-content:space-between;gap:.6em}
+  .pv-cv-job>*{min-width:0}
+  .pv-cv-job b,.pv-cv-job span:last-child{white-space:nowrap;flex:none;font-size:.94em}
+  .pv-cv .pv-extra{display:none!important}
+  :is(.pv-dim-portret,.pv-dim-vertical) .pv-cv-side{flex:.34}
+
+
+  /* ---- Corecții 7 ---- */
+  :is(.pv-v1,.pv-v2) .pv-cal-head .pv-cal-title{font-size:.7em}
+  .pv-v5 .pv-slide-txt{justify-content:flex-start}
+  :is(.pv-v0,.pv-v3) .pv-label-brand{font-size:1.32em}
+  .pv-w0 .pv-burst{left:auto;right:4.5%}
+
 </style>
 </head>
 <body>
@@ -3482,11 +3946,188 @@ var STAGE = {
   18:"radial-gradient(90% 95% at 92% 0%,rgba(249,115,22,.4),transparent 55%),linear-gradient(140deg,#fce7f3,#ffedd5 55%,#ede9fe)"
 };
 var ACCENT = {5:"#f97316",6:"#f97316",7:"#f97316",14:"#7c3aed"};
+
+/* ===== Teme, poze relevante / compoziții grafice, secțiuni logice =====
+   Pozele disponibile: 1=paste/restaurant, 2=salon păr, 3=boutique haine,
+   4=cafea+croissant, 5=magazin haine, 6=laptop birou, 7=cuptor pizza.
+   Orice altă temă primește compoziție grafică (gradient + model + simbol),
+   niciodată o poză nepotrivită. */
+var PV_THEMES = [
+  ["pizza", ["pizza","pizzerie"], "img/7.jpg", "🍕",
+    ["Aluat dospit lent","Ingrediente proaspete","Coaptă pe vatră"], "Comenzi: 07xx 000 000"],
+  ["burger", ["burger","fast-food","fast food","shaorma","kebab"], "", "🍔",
+    ["Burgeri făcuți la comandă","Cartofi proaspeți, zilnic","Meniu complet la preț bun"], "Comenzi: 07xx 000 000"],
+  ["cafea", ["cafea","cafenea","brunch","patiserie","cofetarie","brutarie","ceainarie","mic dejun","croissant","gelaterie","inghetata","desert"], "img/4.jpg", "☕",
+    ["Cafea de specialitate","Prăjituri făcute în casă","Terasa deschisă zilnic"], "Deschis zilnic 08:00–20:00"],
+  ["salon", ["salon","coafor","frizerie","barbershop","barber","hairstylist","beauty"], "img/2.jpg", "✂",
+    ["Coafură și vopsit profesional","Programare rapidă, online","Produse profesionale"], "Programări: 07xx 000 000"],
+  ["unghii", ["unghii","manichiura","pedichiura","nails"], "", "💅",
+    ["Manichiură impecabilă, rezistentă","Design personalizat","Igienă și sterilizare"], "Programări: 07xx 000 000"],
+  ["cosmetica", ["cosmetica","facial","epilare","machiaj","makeup","masaj","wellness"], "", "✿",
+    ["Tratamente personalizate","Produse profesionale","Relaxare garantată"], "Programări: 07xx 000 000"],
+  ["curatenie", ["curatenie"], "", "🧹",
+    ["Curățenie generală și de întreținere","Echipă verificată, produse incluse","După renovare, fără efort"], "Zone: tot orașul · 07xx 000 000"],
+  ["avocat", ["avocat","juridic","notar"], "", "⚖",
+    ["Drept civil și comercial","Evaluare clară a cazului","Confidențialitate garantată"], "Consultații cu programare"],
+  ["contabilitate", ["contabil","factura","proforma","deviz","financiar"], "img/6.jpg", "🧾",
+    ["Pentru SRL și PFA","Raportare la timp, fără griji","Consultanță fiscală inclusă"], "Cere ofertă: 07xx 000 000"],
+  ["medical", ["stomatolog","dentar","medical","clinica","farmaci","kinetoterapie","psiholog","veterinar","sanatate"], "", "✚",
+    ["Consultație și plan personalizat","Echipamente moderne","Programare rapidă"], "Programări: 07xx 000 000"],
+  ["fitness", ["fitness","sala de sport","antrenor","yoga","pilates"], "", "🏋",
+    ["Antrenori certificați","Primul antrenament gratuit","Abonamente flexibile"], "Deschis zilnic 06:00–22:00"],
+  ["auto", ["service auto","vulcanizare","spalatorie auto","mecanic auto"], "", "🚗",
+    ["Diagnoză computerizată","Piese cu garanție","Programare în aceeași zi"], "Sună: 07xx 000 000"],
+  ["instalator", ["instalator","instalatii","electrician","zugrav","tamplarie","constructii","renovare","reparatii"], "", "🔧",
+    ["Intervenții rapide, garantate","Preț afișat înainte de lucrare","Echipă cu experiență"], "Urgențe: 07xx 000 000"],
+  ["foto", ["fotograf","foto","video","dj"], "", "📸",
+    ["Pachete foto-video complete","Livrare rapidă a materialelor","Portofoliu verificat"], "Verifică data: 07xx 000 000"],
+  ["florarie", ["florarie","flori","buchete"], "", "🌸",
+    ["Flori proaspete, zilnic","Aranjamente pentru evenimente","Livrare în aceeași zi"], "Comenzi: 07xx 000 000"],
+  ["pet", ["pet shop","toaletaj","animale"], "", "🐾",
+    ["Hrană și accesorii de calitate","Toaletaj profesionist","Consultanță gratuită"], "Deschis zilnic 09:00–20:00"],
+  ["haine", ["haine","colectie","boutique","fashion","solduri","black friday","magazin"], "img/3.jpg", "👗",
+    ["Colecție nouă în magazin","Reduceri la piese selectate","Schimb gratuit în 30 de zile"], "Deschis zilnic 09:00–21:00"],
+  ["imobiliar", ["imobiliar","apartament","inchirieri","casa de vanzare"], "", "🏠",
+    ["Oferte verificate, actualizate","Vizionări programate rapid","Consultanță gratuită"], "Sună: 07xx 000 000"],
+  ["educatie", ["meditatii","curs","scoala","gradinita","educatie","limbi straine"], "", "🎓",
+    ["Grupe mici, atenție personală","Profesori cu experiență","Prima ședință gratuită"], "Înscrieri: 07xx 000 000"],
+  ["eveniment", ["nunta","botez","aniversare","petrecere","concert","festival","majorat","revelion","halloween","logodna","cununie","eveniment","targ","expozitie","absolvire"], "", "❀",
+    ["Te așteptăm cu drag","Ofertă valabilă toată săptămâna","Locuri limitate, rezervă din timp"], "RSVP: 07xx 000 000"],
+  ["birou", ["birou","marketing","it","programator","consultanta","business","conferinta","resurse umane","logistica","productie","prezentare","calendar","planificator","cv"], "img/6.jpg", "💼",
+    ["Soluții clare, rezultate măsurabile","Răspuns în aceeași zi","Fără obligații"], "Contact: 07xx 000 000"],
+  ["restaurant", ["restaurant","bistro","meniu","grill","steakhouse","catering","traditional","fine dining","pub","bar","cocktail","bauturi"], "img/1.jpg", "🍽",
+    ["Preparate proaspete, zilnic","Ingrediente de la furnizori locali","Rezervări online și telefonic"], "Rezervări: 07xx 000 000"],
+  ["gradina", ["gradina","peisagistica","gazon"], "", "🌿",
+    ["Grădini îngrijite tot anul","Abonamente de întreținere","Evaluare gratuită la fața locului"], "Sună: 07xx 000 000"],
+  ["croitorie", ["croitorie","retus"], "", "🧵",
+    ["Retușuri rapide și precise","Confecții la comandă","Prețuri afișate clar"], "Program: L–S 09:00–18:00"]
+];
+function pvTheme(p){
+  var txt = " " + normalize(p.title + " " + (p.art.kicker || "") + " " + (p.art.headline || "")) + " ";
+  if(p.kind === "calendar"){
+    var cal = [["floral","🌸"],["natura","🌿"],["copii","🧸"],["animale","🐾"],["calatorii","✈️"],["vintage","🕰️"],["geometric","◆"],["pastel","🎨"],["auriu","✦"],["gradinarit","🌱"],["fitness","💪"],["restaurant","🍽️"],["salon","💇"],["foto","📸"],["motivational","☀️"],["cafenea","☕"],["business","💼"],["birou","🖥️"],["perete","🗓️"]];
+    for(var ci = 0; ci < cal.length; ci++){
+      if(txt.indexOf(" " + cal[ci][0]) !== -1)
+        return {key:"calendar", photo:"", icon:cal[ci][1],
+          points:["Evenimente marcate clar","Weekenduri evidențiate","Spațiu pentru notițe"],
+          info:"Program: 09:00–18:00"};
+    }
+  }
+  for(var i = 0; i < PV_THEMES.length; i++){
+    var th = PV_THEMES[i];
+    for(var j = 0; j < th[1].length; j++){
+      if(txt.indexOf(" " + th[1][j]) !== -1)
+        return {key:th[0], photo:th[2], icon:th[3], points:th[4], info:th[5]};
+    }
+  }
+  return {key:"generic", photo:"", icon:"✦",
+    points:["Calitate garantată","Program flexibil","Prețuri afișate clar"],
+    info:"Contact: 07xx 000 000"};
+}
+function pvInitials(p){
+  var src = (p.art.name || p.art.kicker || p.title || "SR").replace(/[^A-Za-zĂÂÎȘȚăâîșț ]/g, " ").trim().split(/\s+/);
+  var ini = (src[0] ? src[0][0] : "S") + (src[1] ? src[1][0] : "R");
+  return ini.toUpperCase();
+}
+function pvGraphic(p, cls){
+  var th = pvTheme(p);
+  return '<div class="pv-graphic ' + (cls || "") + '" aria-hidden="true">'
+    + '<span class="pv-g-ring r1"></span><span class="pv-g-ring r2"></span>'
+    + '<span class="pv-g-icon">' + th.icon + '</span>'
+    + '<span class="pv-g-label">' + esc(p.art.kicker || p.title) + '</span></div>';
+}
+function pvInfo(p){
+  var th = pvTheme(p);
+  return '<div class="pv-extra pv-info">'
+    + '<span>◷ Program: L–S 09:00–19:00</span>'
+    + '<span>☎ ' + esc(th.info) + '</span></div>';
+}
+function pvPoints(p){
+  var th = pvTheme(p);
+  var pts = (th.key === "generic" && p.art.points) ? p.art.points : th.points;
+  return '<ul class="pv-points">' + pts.map(function(pt){ return '<li>' + esc(pt) + '</li>'; }).join("") + '</ul>';
+}
+/* Secțiuni logice pentru meniuri și liste de prețuri */
+var PV_SECTIONS = [
+  ["Aperitive", ["bruschette","tartar","foie","scoici","carpaccio","hummus","platou","salata caesar","salata de vinete","zacusca"]],
+  ["Ciorbe și supe", ["ciorba","supa"]],
+  ["Burgeri", ["burger","cheeseburger"]],
+  ["Pizza", ["margherita","diavola","capricciosa","quattro","prosciutto","vegetariana","calzone"]],
+  ["Paste și risotto", ["paste","risotto","spaghetti","penne","tagliatelle"]],
+  ["Garnituri", ["cartofi","inele de ceapa","coleslaw","legume la gratar","salata mixta","salata de varza","mamaliga cu"]],
+  ["Coafură", ["tuns","coafat","spalat +","contur","styling","barba","ras traditional"]],
+  ["Culoare", ["balayage","vopsit","colorare","suvite","decolorare"]],
+  ["Îngrijire păr", ["tratament par","keratina","masca par"]],
+  ["Unghii", ["manichiura","pedichiura","gel","semipermanenta","french clasic","design unghii"]],
+  ["Cosmetică", ["curatare faciala","peeling","microneedling","hidratare","anti-age","epilat","pensat"]],
+  ["Masaj și relaxare", ["masaj","reflexoterapie","drenaj","scrub","pachet duo","tratament facial"]],
+  ["Patiserie", ["croissant","ecler","amandina","savarina","tarta","macarons","cozonac","placinta","diplomat","dobos","profiterol"]],
+  ["Desert", ["tiramisu","cheesecake","papanasi","clatite","souffle","desert","prajitura","tort","inghetata","vanilie madagascar","ciocolata belgiana","fistic","zmeura","mango","caramel sarat","sorbet","selectie branzeturi","granola","french toast"]],
+  ["Băuturi", ["espresso","americano","cappuccino","latte","flat white","matcha","ciocolata calda","limonada","ceai","chai","infuzie","milkshake","smoothie","suc","vin ","bere","aperol","mojito","negroni","gin","margarita","prosecco","cafea","apa minerala","fresh"]]
+];
+var PV_SECTION_ORDER = ["Aperitive","Ciorbe și supe","Burgeri","Pizza","Paste și risotto",
+  "Fel principal","Garnituri","Coafură","Culoare","Îngrijire păr","Unghii","Cosmetică",
+  "Masaj și relaxare","Servicii principale","Servicii suplimentare","Patiserie","Desert","Băuturi"];
+var PV_DESC = {
+  "Aperitive":"proaspăt, de început de masă", "Ciorbe și supe":"fierbinte, ca la mama acasă",
+  "Burgeri":"chiflă brioche, sos al casei", "Pizza":"aluat dospit, coaptă pe vatră",
+  "Paste și risotto":"făcute la comandă, al dente", "Fel principal":"preparat la comandă, porție generoasă",
+  "Garnituri":"proaspete, făcute în casă", "Coafură":"cu spălat și styling incluse",
+  "Culoare":"cu tratament de protecție inclus", "Îngrijire păr":"pentru păr sănătos și strălucitor",
+  "Unghii":"cu sterilizare și finisaj lucios", "Cosmetică":"personalizat, după tipul de ten",
+  "Masaj și relaxare":"relaxare completă, fără grabă", "Patiserie":"coaptă în fiecare dimineață",
+  "Desert":"dulce, făcut în casă", "Băuturi":"servită proaspăt, la temperatura potrivită",
+  "Servicii principale":"cu garanție inclusă", "Servicii suplimentare":"la cerere, cu programare"
+};
+function pvMenuHTML(p){
+  var a = p.art, groups = {}, order = [];
+  var isFood = /meniu|restaurant|bistro|cafea|pizza|burger|brunch|patiserie|cofetarie|gelaterie|ceainarie|grill|steakhouse|fast|cocktail|bauturi/i
+    .test(normalize(p.title + " " + (a.kicker || "")));
+  a.items.forEach(function(it, i){
+    var name = normalize(it[0]), sec = null;
+    for(var k = 0; k < PV_SECTIONS.length && !sec; k++){
+      var keys = PV_SECTIONS[k][1];
+      for(var j = 0; j < keys.length; j++){
+        if(name.indexOf(keys[j]) !== -1){ sec = PV_SECTIONS[k][0]; break; }
+      }
+    }
+    if(!sec) sec = isFood ? "Fel principal"
+      : (i < Math.ceil(a.items.length / 2) ? "Servicii principale" : "Servicii suplimentare");
+    if(!groups[sec]){ groups[sec] = []; order.push(sec); }
+    groups[sec].push(it);
+  });
+  if(groups["Unghii"]){
+    ["Îngrijire păr","Cosmetică"].forEach(function(sec){
+      if(groups[sec] && groups[sec].length <= 1){
+        groups["Unghii"] = groups["Unghii"].concat(groups[sec]);
+        delete groups[sec];
+        order.splice(order.indexOf(sec), 1);
+      }
+    });
+    if(order.indexOf("Îngrijire păr") !== -1 || groups["Unghii"].length > 2){
+      groups["Unghii și îngrijire"] = groups["Unghii"];
+      delete groups["Unghii"];
+      order[order.indexOf("Unghii")] = "Unghii și îngrijire";
+    }
+  }
+  order.sort(function(x, y){
+    var xi = PV_SECTION_ORDER.indexOf(x), yi = PV_SECTION_ORDER.indexOf(y);
+    return (xi < 0 ? 9 : xi) - (yi < 0 ? 9 : yi);
+  });
+  return order.map(function(sec){
+    var rows = groups[sec].map(function(it){
+      return '<div class="pv-row"><span class="nm">' + esc(it[0])
+        + (a.items.length <= 6 ? '<small class="pv-desc">' + esc(PV_DESC[sec] || "") + '</small>' : '') + '</span>'
+        + '<span class="dots"></span><span class="pr">' + esc(it[1]) + '</span></div>';
+    }).join("");
+    return '<div class="pv-sec"><span>' + esc(sec) + '</span></div>' + rows;
+  }).join("");
+}
+
 function photoTag(p){
-  var src = p.art.photo || PHOTO[p.id];
-  var posVal = p.art.pos || PHOTO_POS[p.id];
-  var pos = posVal ? ' style="object-position:'+posVal+'"' : "";
-  return '<img src="'+src+'" alt="" loading="lazy"'+pos+'>';
+  var th = pvTheme(p);
+  if(!th.photo) return pvGraphic(p);
+  return '<img src="'+th.photo+'" alt="" loading="lazy">';
 }
 var CAT_IDX = {};
 (function(){ var cc = {}; PRODUCTS.forEach(function(p){ cc[p.cat] = (cc[p.cat] || 0); CAT_IDX[p.id] = cc[p.cat]++; }); })();
@@ -3502,39 +4143,37 @@ function previewHTML(p, large){
   var acc = a.accent || ACCENT[p.id] || "#7c3aed";
   var inner = "", extra = "";
   var FOOT = [
-    "Program: L–V 09:00–18:00 · Sâmbătă 09:00–14:00<br>Sună: 07xx 000 000 · Str. Exemplu nr. 1",
-    "Deschis zilnic 08:00–20:00<br>Rezervări: 07xx 000 000 · www.exemplu.ro",
-    "Program: L–S 09:00–19:00 · Duminică închis<br>Ne găsești în centru, lângă piață",
-    "Sună acum: 07xx 000 000<br>Str. Exemplu nr. 12 · Program 09:00–21:00"
+    "◷ L–S 09:00–19:00 · ☎ 07xx 000 000",
+    "◷ Deschis zilnic 08:00–20:00 · ☎ 07xx 000 000",
+    "◷ L–V 09:00–18:00 · ⌖ Str. Exemplu nr. 1",
+    "☎ Rezervări: 07xx 000 000 · www.exemplu.ro"
   ];
   var foot = FOOT[idx % FOOT.length];
   if(p.kind === "menu"){
-    var rows = a.items.map(function(it){
-      return '<div class="pv-row"><span>'+esc(it[0])+'</span><span class="dots"></span><span class="pr">'+esc(it[1])+'</span></div>';
-    }).join("");
     inner = '<div class="pv-sheet pv-menu" style="color:'+a.ink+'">'
       + '<div class="pv-main"><span class="pv-kicker" style="color:'+a.accent+';background:'+a.accent+'1f">'+esc(a.kicker)+'</span>'
       + '<div class="pv-title">'+esc(a.headline)+'</div>'
       + '<p class="pv-sub">'+esc(a.sub)+'</p>'
-      + '<div class="pv-rows">'+rows+'</div>'
+      + '<div class="pv-divider"><span>✦</span></div>'
+      + '<div class="pv-rows">'+pvMenuHTML(p)+'</div>'
       + '<div class="pv-extra pv-menu-foot">'+foot+'</div></div>'
       + '<div class="pv-photo">'+photoTag(p)+'</div></div>';
   } else if(p.kind === "flyer"){
     inner = '<div class="pv-sheet pv-flyer" style="background:'+a.bg+'">'
       + '<div class="pv-main"><span class="pv-kicker">'+esc(a.kicker)+'</span>'
       + '<h4>'+esc(a.headline)+'</h4><p>'+esc(a.sub)+'</p>'
-      + (a.points ? '<ul class="pv-points">'+a.points.map(function(pt){return '<li>'+esc(pt)+'</li>';}).join("")+'</ul>' : "")
-      + '<div class="pv-extra pv-flyer-foot">'+foot+'</div>'
+      + pvPoints(p) + pvInfo(p)
       + '<span class="pv-cta" style="color:'+a.accent+'">'+esc(a.cta)+'</span></div>'
       + '<div class="pv-photo">'+photoTag(p)+'</div></div>';
     if(a.burst) extra = '<div class="pv-burst">'+esc(a.burst)+'</div>';
   } else if(p.kind === "post"){
-    var chips = [["Ofertă valabilă azi","Comandă online"],["Nou în magazin","Livrare rapidă"],
-      ["Programări deschise","Scrie-ne în privat"],["Reduceri de sezon","Stoc limitat"]][idx % 4];
+    var thPost = pvTheme(p);
+    var chips = [thPost.points[0], thPost.points[1]];
     inner = '<div class="pv-sheet pv-post">'+photoTag(p)
       + '<div class="pv-post-txt"><span class="pv-kicker">'+esc(a.kicker)+'</span>'
       + '<h4>'+esc(a.headline)+'</h4><p>'+esc(a.sub)+'</p>'
-      + '<div class="pv-extra pv-post-extra"><span>'+chips[0]+'</span><span>'+chips[1]+'</span></div>'
+      + '<div class="pv-extra pv-post-extra"><span>'+esc(chips[0])+'</span><span>'+esc(chips[1])+'</span></div>'
+      + '<div class="pv-extra pv-post-info">◷ L–S 09:00–19:00 · ☎ 07xx 000 000</div>'
       + '<span class="pv-cta">'+esc(a.cta||"Vezi oferta")+'</span></div></div>';
   } else if(p.kind === "story"){
     var sticker = ["Ofertă valabilă azi!","Doar azi: -30%","Locuri limitate","Nou!"][idx % 4];
@@ -3542,6 +4181,7 @@ function previewHTML(p, large){
       + '<div class="pv-phone-txt"><span class="pv-extra pv-story-extra">'+sticker+'</span>'
       + '<span class="pv-kicker">'+esc(a.kicker)+'</span>'
       + '<h4>'+esc(a.headline)+'</h4><p>'+esc(a.sub)+'</p>'
+      + '<div class="pv-extra pv-story-info"><span>'+esc(pvTheme(p).points[0])+'</span><span>☎ 07xx 000 000</span></div>'
       + '<span class="pv-swipe">'+esc(a.cta)+' ↑</span></div></div></div>';
   } else if(p.kind === "bizcard"){
     inner = '<div class="pv-bizwrap"><div class="pv-biz-back" style="background:'+a.bg+'"></div>'
@@ -3549,8 +4189,9 @@ function previewHTML(p, large){
       + '<div class="pv-biz-main"><div class="pv-logo-dot" style="background:linear-gradient(145deg,'+a.accent+',#f97316)">'+esc(a.initials)+'</div>'
       + '<div class="nm">'+esc(a.name)+'</div><div class="rl">'+esc(a.role)+'</div>'
       + '<div class="ln">'+a.lines.map(esc).join("<br>")+'</div>'
+      + '<div class="pv-extra pv-biz-serv">'+esc(pvTheme(p).points[0])+'</div>'
       + '<div class="pv-extra pv-biz-qr"></div></div>'
-      + ((v === 5 || (v === 0 && (PHOTO[p.id] || a.photo) && !a.side)) ? '<div class="pv-photo">'+photoTag(p)+'</div>'
+      + ((v === 5 || v === 0) ? '<div class="pv-photo">'+photoTag(p)+'</div>'
         : '<div class="pv-biz-side" style="background:'+a.bg+'"><b>'+esc(a.initials)+'</b><span>'+esc(a.sideLabel||"Contact")+'</span></div>')
       + '</div></div>';
   } else if(p.kind === "doc"){
@@ -3560,13 +4201,14 @@ function previewHTML(p, large){
     inner = '<div class="pv-sheet pv-doc" style="color:#241b3a">'
       + '<div class="pv-doc-head"><div><div class="t" style="color:'+a.accent+'">'+esc(a.docTitle)+'</div>'
       + '<div class="s" style="text-align:left;margin-top:.35em">'+a.docSub+'</div></div>'
-      + '<img class="pv-doc-photo" src="'+(a.photo||PHOTO[p.id])+'" alt="" loading="lazy"></div>'
+      + '<span class="pv-doc-logo" style="background:linear-gradient(145deg,'+a.accent+',#f97316)">'+esc(pvInitials(p))+'</span></div>'
       + '<table class="pv-table"><tr><th style="background:linear-gradient(120deg,'+a.accent+',#9333ea)">Descriere</th>'
       + '<th style="background:linear-gradient(120deg,'+a.accent+',#9333ea)">Cant.</th>'
       + '<th style="background:linear-gradient(120deg,'+a.accent+',#9333ea)">Preț</th></tr>'
       + trs + '</table>'
       + '<div class="pv-extra pv-doc-extra"><div><b>Date client</b>Firma Exemplu SRL<br>CUI RO00000000 · București</div>'
       + '<div><b>Observații</b>Plata în 15 zile, prin transfer bancar.<br>Semnătură: ___________</div></div>'
+      + '<div class="pv-extra pv-doc-pay"><span>Plata: transfer bancar · IBAN RO00 XXXX 0000</span><span>Scadență: 15 zile</span></div>'
       + '<div class="pv-total" style="background:linear-gradient(120deg,'+a.accent+',#f97316)"><span>'+esc(a.total[0])+'</span><span>'+esc(a.total[1])+'</span></div></div>';
     extra = '<div class="pv-check">✓</div>';
   } else if(p.kind === "invite"){
@@ -3574,19 +4216,28 @@ function previewHTML(p, large){
       "Parcare asigurată la locație · RSVP: 07xx 000 000",
       "Te rugăm să confirmi până la 15 mai · 07xx 000 000",
       "Dress code: smart casual · Te așteptăm cu drag"][idx % 4];
+    var invParts = String(a.sub || "").split("·").map(function(x){ return x.trim(); }).filter(Boolean);
+    if(invParts.length >= 2 && /^ora/i.test(invParts[1]))
+      invParts = [invParts[0] + " · " + invParts[1]].concat(invParts.slice(2));
+    var invIcons = ["◷","⌖","✦","✦"];
+    var invRows = invParts.map(function(part, i){
+      return '<div class="pv-inv-row"><span>'+(invIcons[i] || "✦")+'</span>'+esc(part)+'</div>';
+    }).join("");
     inner = '<div class="pv-sheet pv-invite">'
       + '<div class="pv-invite-photo">'+photoTag(p)+'</div>'
       + '<div class="pv-invite-in"><span class="pv-kicker">'+esc(a.kicker)+'</span>'
       + '<div class="pv-inv-orn">❀</div>'
       + '<div class="pv-inv-name">'+esc(a.headline)+'</div>'
       + '<div class="pv-inv-line">✦</div>'
-      + '<p class="pv-inv-sub">'+esc(a.sub)+'</p>'
-      + '<div class="pv-extra pv-inv-extra">'+invExtra+'</div>'
-      + '<span class="pv-inv-cta">'+esc(a.cta)+'</span></div></div>';
+      + '<div class="pv-inv-rows">'+invRows
+      + '<div class="pv-inv-row"><span>✦</span>Ținută elegantă · parcare la locație</div></div>'
+      + '<span class="pv-inv-cta">'+esc(a.cta)+'</span>'
+      + '<div class="pv-inv-rsvp">Confirmă la <b>07xx 000 000</b></div>'
+      + '</div></div>';
   } else if(p.kind === "cv"){
     var bars = [92, 84, 76];
     inner = '<div class="pv-sheet pv-cv">'
-      + '<div class="pv-cv-side">'+photoTag(p)
+      + '<div class="pv-cv-side"><span class="pv-cv-avatar">'+esc(pvInitials(p))+'</span>'
       + '<div class="ct">'+a.contact.map(esc).join("<br>")+'</div>'
       + '<div class="sk"><b>Abilități</b>'
       + a.skills.map(function(s, si){ return '<span>'+esc(s)+'</span><div class="pv-cv-bar"><i style="width:'+bars[si % 3]+'%"></i></div>'; }).join("")
@@ -3598,6 +4249,7 @@ function previewHTML(p, large){
       + a.jobs.map(function(j){ return '<div class="pv-cv-job"><b>'+esc(j[0])+'</b><span>'+esc(j[1])+'</span></div>'; }).join("")
       + '<div class="pv-cv-sec">Educație</div>'
       + '<div class="pv-cv-job"><b>Studii de specialitate</b><span>2013–2017</span></div>'
+      + '<div class="pv-extra pv-cv-stats"><span><b>8+</b>ani experiență</span><span><b>40+</b>proiecte</span><span><b>100%</b>seriozitate</span></div>'
       + '<div class="pv-extra"><div class="pv-cv-sec">Limbi străine</div>'
       + '<div class="pv-cv-job"><b>Engleză — avansat</b><span>C1</span></div>'
       + '<div class="pv-cv-job"><b>Română — nativ</b><span>—</span></div></div>'
@@ -3607,7 +4259,10 @@ function previewHTML(p, large){
       + '<div class="pv-label"><div class="brand">'+esc(a.brand)+'</div>'
       + '<div class="prod">'+esc(a.product)+'</div>'
       + '<div class="sub">'+esc(a.sub)+'</div>'
-      + '<span class="wt">'+esc(a.weight)+'</span></div>'
+      + '<div class="pv-label-line">✦ ✦ ✦</div>'
+      + '<div class="pv-extra pv-label-info">Ingrediente naturale<br>Fără conservanți · Produs în România</div>'
+      + '<span class="wt">'+esc(a.weight)+'</span>'
+      + '<div class="pv-extra pv-label-contact">www.exemplu.ro · 07xx 000 000</div></div>'
       + '<div class="pv-label-mini">100%<br>natural</div></div>';
   } else if(p.kind === "slide"){
     var bullets = [["Obiective clare și măsurabile","Cifre și grafice actualizate","Pași următori, cu termene"],
@@ -3618,6 +4273,7 @@ function previewHTML(p, large){
       + '<div class="pv-slide-main"><span class="pv-kicker">'+esc(a.kicker)+'</span>'
       + '<h4>'+esc(a.headline)+'</h4><p>'+esc(a.sub)+'</p>'
       + '<ul class="pv-extra pv-slide-extra">'+bullets.map(function(b){return '<li>'+b+'</li>';}).join("")+'</ul>'
+      + '<div class="pv-extra pv-slide-kpi"><span><b>+38%</b>creștere</span><span><b>12k</b>clienți</span><span><b>4,9★</b>rating</span></div>'
       + '<div class="pv-slide-dots"><i class="on"></i><i></i><i></i><i></i>'
       + '<span class="pv-slide-n">'+a.slides+' slide-uri</span></div></div>'
       + '<div class="pv-slide-side">'+photoTag(p)
@@ -3636,6 +4292,7 @@ function previewHTML(p, large){
       + '<div class="pv-cal-days">'+days.map(function(x){ return '<span>'+x+'</span>'; }).join("")+'</div>'
       + '<div class="pv-cal-grid">'+cells+'</div>'
       + '<div class="pv-cal-note">'+esc(a.sub)+'</div>'
+      + '<div class="pv-extra pv-cal-legend"><span><i class="on"></i>Eveniment</span><span><i class="off"></i>Weekend</span><span>◷ Program: 09:00–18:00</span></div>'
       + '<div class="pv-extra pv-cal-extra">IAN · FEB · MAR · APR · MAI · IUN · IUL · AUG · SEP · OCT · NOI · DEC</div>'
       + '</div></div>';
   }
@@ -3822,13 +4479,10 @@ function renderGrid(){
       "Șterge căutarea ca să vezi din nou " + (onPage ? "toate cele 50 de modele ale categoriei." : "câte 12 modele din fiecare categorie, pe pagina principală.");
   } else if(onPage){
     shopTitle.innerHTML = '<span class="u">' + esc(state.page) + '</span>';
-    shopSub.textContent = "Toate cele " + catCount(state.page) + " de modele de " + CHIP_LABELS[state.page].toLowerCase() +
-      ", pe pagina separată a categoriei — moderne sau serioase. Alege, editează ușor în Canva gratuit și descarcă după plată. Prețuri fără TVA.";
+    shopSub.textContent = "";
   } else if(state.cat !== "Toate"){
     shopTitle.innerHTML = '<span class="u">' + esc(CHIP_LABELS[state.cat]) + '</span>';
-    shopSub.textContent = "Pe pagina principală vezi " + HOME_LIMIT + " modele de " + CHIP_LABELS[state.cat].toLowerCase() +
-      " din " + catCount(state.cat) + ". Apasă „Vezi toate cele " + catCount(state.cat) +
-      " de modele” ca să le vezi pe toate, pe pagina categoriei. Prețuri fără TVA.";
+    shopSub.textContent = "";
   } else {
     shopTitle.innerHTML = '<span class="u">Șabloane</span> populare';
     shopSub.textContent = HOME_SUB;
@@ -4014,7 +4668,7 @@ CATEGORIES.forEach(function(cat){
 
   var li = document.createElement("li");
   var f = document.createElement("button");
-  f.textContent = CHIP_LABELS[cat] + " (" + cnt + ")";
+  f.textContent = CHIP_LABELS[cat];
   f.addEventListener("click", function(){ openCategoryPage(cat); });
   li.appendChild(f);
   footCats.appendChild(li);
