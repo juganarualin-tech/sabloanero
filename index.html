@@ -914,11 +914,8 @@
   /* ---------- Modele distincte: 7 variații de compoziție (pv-w0..w6) peste variantele pv-v ----------
      Combinația variantă × variație × tipografie se repetă abia după 42 de modele,
      deci pe homepage și în pagină vecinii nu arată la fel. ---------- */
-  .pv-mark{display:none;position:absolute;right:1%;top:50%;transform:translateY(-50%);z-index:3;
-    font-size:11em;font-weight:800;line-height:1;color:transparent;pointer-events:none;opacity:.4;
-    -webkit-text-stroke:2.5px var(--acc)}
   .pv-extra{display:none}
-  .cart-thumb .pv-extra,.cart-thumb .pv-mark{display:none!important}
+  .cart-thumb .pv-extra{display:none!important}
   /* Fundalurile închise fixe primesc nuanța accentului, ca repetările să difere vizibil */
   .pv-v4 .pv-flyer{background:linear-gradient(155deg,#17122b,color-mix(in srgb,var(--acc) 48%,#17122b))!important}
   .pv-v2 .pv-menu{background:linear-gradient(160deg,#1c1533,color-mix(in srgb,var(--acc) 55%,#1c1533))!important}
@@ -998,8 +995,7 @@
   .pv-w5 .pv-points li::before{background:#f97316;color:#fff;box-shadow:none}
   .pv-w5 .pv-burst{bottom:auto;top:5%;border-radius:1.1em;transform:rotate(8deg)}
   .pv-w5 .pv-orb.o1{width:4.2em;height:4.2em}
-  /* w6: editorial plat, inițială mare, fără decor 3D */
-  .pv-w6 .pv-mark{display:block}
+  /* w6: editorial plat, fără decor 3D */
   .pv-w6 .pv-orb,.pv-w6 .pv-ring,.pv-w6 .pv-floor{display:none}
   .pv-w6 .pv-sheet{transform:none;border-radius:.5em;box-shadow:0 1em 2em rgba(76,29,149,.26)}
   .pv-w6 .pv-phone{transform:none}
@@ -3643,13 +3639,11 @@ function previewHTML(p, large){
       + '<div class="pv-extra pv-cal-extra">IAN · FEB · MAR · APR · MAI · IUN · IUL · AUG · SEP · OCT · NOI · DEC</div>'
       + '</div></div>';
   }
-  var markSrc = a.headline || a.name || a.brand || a.docTitle || a.month || "Ș";
-  var mark = markSrc.replace(/^[^A-Za-zĂÂÎȘȚăâîșț]+/, "").charAt(0).toUpperCase() || "Ș";
   return '<div class="'+cls+'" style="background:'+(a.stage||STAGE[p.id])+';--acc:'+acc+'" aria-hidden="true">'
     + '<span class="pv-ring"></span><span class="pv-floor"></span>'
     + '<span class="pv-orb o1"></span><span class="pv-orb o2"></span><span class="pv-orb o3"></span>'
     + '<div class="pv-float">'+inner+'</div>'
-    + '<span class="pv-mark">'+esc(mark)+'</span>' + extra + '</div>';
+    + extra + '</div>';
 }
 function discount(p){ return Math.round((1 - p.price / p.old) * 100); }
 function lei(n){ return n + " lei"; }
